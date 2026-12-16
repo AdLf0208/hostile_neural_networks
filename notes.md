@@ -258,8 +258,11 @@ surface:
    the same loop as gap 3.
 2. Blank-model attunement (`rightClickToAttune`) and the Model Framework's use —
    `blocked(no-player-handle-on-entity-interact)` at `0a875da` (see the note above).
-3. The other 58 entity and 10 block models, their optional drops and the
-   silk-touch `upgrade_conditions`.
+3. The other 48 entity and 10 block models, their optional drops and the
+   silk-touch `upgrade_conditions` (landed so far: zombie, skeleton in 0.2.4,
+   creeper in 0.2.5, spider in 0.2.6, drowned in 0.2.7, phantom in 0.2.8,
+   slime in 0.2.9, cow in 0.2.10, squid in 0.2.11, pig in 0.2.12, breeze in
+   0.2.13).
 4. Deep Learner (curio, menu, HUD) and Fabrication Directive.
 5. Data Center multiblock + Queue mode + redstone modes.
 6. ~~Training mode's model-data upgrades~~ — **done in 0.2.3** (see Slice 2 above).
@@ -766,3 +769,281 @@ Skills: superpowers/using-superpowers,brainstorming,writing-plans,test-driven-de
 > three carried recipes crafted and consumed their ingredients, every carried item was given and
 > read back with an unknown id refused, and both machines dropped themselves to a survival
 > pickaxe; control `EXIT:1`, `SELFTEST=1` `EXIT:1`, `NEGATIVE=1` `EXIT:1`.
+
+## Slice 3 — re-cut at `7ec3f5b` + skeleton model (0.2.4, 2026-12-15)
+
+Gate (evidence `ports/_shared/evidence/hostilenetworks-repop/gate.log`): notes.md carried **no**
+`## Slice 15 - witch model row (0.2.16, 2026-12-16)
+
+Gate (evidence `ports/_shared/evidence/hostilenetworks-witch/gate.log`): Gap 3
+continued from the notes-tail `## Next slice` quoted in the gate log; cod
+(Slice 14) precedent quoted there. Upstream witch cites, re-derived this run from
+the jar (`ports/_shared/licence-cache/HostileNeuralNetworks-1.21.1-6.5.1.jar`,
+`data/hostilenetworks/data_models/witch.json`): L2 entity `minecraft:witch`,
+L3 variants `[]`, L8 `sim_cost` 256, L9-11 input
+`hostilenetworks:prediction_matrix`, L12-14 base drop
+`hostilenetworks:overworld_prediction`, L16-45 fabricator rows in table order
+redstone x16, glowstone_dust x16, sugar x32, stick x32, spider_eye x16 and
+**glass_bottle x16** (L38-40) - a sixth non-optional row that the dispatch
+shorthand and the notes-tail summary listed as five; the jar is the authority -
+then L42-44 `reliquary:witch_hat` optional x2, excluded (Reliquary is not
+ported, as with the earlier optionals). Landed MODELS table cited in the gate
+(`src/runtime.rs` COD L446, the `MODELS` slice L456, cod test L1215): witch is
+one more const plus one slice entry. Pin surfaces at `7ec3f5b`: no SDK
+registry surface needed (built-in table); the simulation, fabrication, FE and
+readout routes are the zombie-through-cod-proven harness commands; no symbol
+absent. Gap 1 stays `blocked(no-deep-learner-item-container)` and gap 2 stays
+`blocked(no-player-handle-on-entity-interact)` at this pin. Merge state checked
+before the bump: PR #2620 (Update hostilenetworks 0.2.15) is OPEN with mergedAt
+null, registry main lists head 0.2.13 (sha256 `672b1a8b...`) under owners
+AdLf0208, and a `gh pr list` search for "hostilenetworks 0.2.16" answered `[]` -
+so 0.2.16 was unused everywhere and valid to bump to. Manifest already named
+pin `7ec3f5b46c2cd06bff377e8080bffef3e7edff19`, mixins unchanged, delivered
+0.2.15 package 66,540 B sha256 `ff32dcfa...` re-measured at the gate. Licence
+MIT rank 0 (licence-gate exit 0); dispatch-gate exit 0 (OURS on main, Update
+route).
+
+TDD record: RED run **49861951318** on GitHub (route: `ROUTE_BACKEND=github`,
+full kind, rationale `full: spend-Circle-first remaining 373409 > 25% of
+400000 (GH core 98%); circle preflight -> GH: stale .circleci/config.yml on
+test/github-actions-hostilenetworks`; `ROUTE_DECISION backend=github
+kind=full`): fmt EXIT:0, baseline **43 passed**, the designed unit failure
+`the_witch_model_carries_upstreams_table ... FAILED` (`witch is carried`,
+runtime.rs:1232), unit EXIT:101, and its e2e job failed in the new phase the
+same way (`FAIL: the witch model did not land: ... model
+hostilenetworks:cod ...` + EXIT:1).
+
+GREEN attempt 1 ran on CircleCI (workflow **19bed6ff-17dc-46c4-8e74-f68c3c0901e3**,
+`ROUTE_DECISION backend=circle kind=full`, remaining 372862 > 25% of 400000,
+GH core 89%): its ladder job was green - fmt/clippy EXIT:0, **44 passed**
+including `the_witch_model_carries_upstreams_table` - but its e2e job died
+before the harness in the template's Pin-facts step: `/bin/bash: line 20:
+E2E_HOME: unbound variable` (e2e job_number 19, 43 s). That is a
+`template-circle.yml` defect, not this port; recorded here and re-dispatched on
+GitHub with `GHSLICE_BACKEND=github` (`ROUTE_DECISION backend=github kind=full`,
+`ROUTE_RATIONALE=forced by GHSLICE_BACKEND=github`). A duplicate Circle
+pipeline opened by a mis-parsed `--backend` argument
+(`eb2f0f9b-0af4-45d0-a5fd-e24578b64aad`) was cancelled immediately (API 202).
+GREEN attempt 2, run **49867052141** on GitHub, failed only in the new
+screenshot step this slice adds for the vision gate: after the survival
+loot-table phase `ctl tp` + `ctl interact` did not open the chamber menu
+(`FAIL: the chamber did not open a menu for the screenshot`) while every witch
+assertion had already passed. Root cause: the tp/interact is unreliable in that
+post-loot survival state; the frame capture was moved into the menu phase where
+the chamber screen is provably open (`menu slots: 4` is asserted there) and the
+fragile late block was removed. GREEN final run **49875664284** on GitHub
+(`ROUTE_DECISION backend=github kind=full`,
+`ROUTE_RATIONALE=forced by GHSLICE_BACKEND=github`): conclusion success,
+fmt/clippy EXIT:0, **44 passed**, e2e PASS + `EXIT:0` - witch readout exact:
+`witch model set: Simulation Chamber: 1518018 FE, runtime 0, predictions 1,
+mode inference, fail input, model hostilenetworks:witch, tier self_aware,
+data 1254` and `1456834 FE` after run 1 / `1395650 FE` after run 2 (-61184
+each, i.e. -239 x 256 exactly); row 0 fabricated redstone x16 with
+`minecraft:glowstone_dust x0: ok`, then row 5 fabricated glass_bottle x16 while
+redstone stayed x16 and every earlier fabricator output was unchanged (final
+slots `[minecraft:iron_ingot x8, minecraft:bone x24, minecraft:gunpowder x32,
+minecraft:string x32, minecraft:rotten_flesh x64, minecraft:copper_ingot x8,
+minecraft:phantom_membrane x8, minecraft:slime_ball x32,
+minecraft:slime_block x3, minecraft:beef x32, minecraft:leather x24,
+minecraft:ink_sac x32, minecraft:porkchop x32, minecraft:breeze_rod x16,
+minecraft:redstone x16, minecraft:glass_bottle x16]`, both predictions
+consumed); the held-stack discipline held twice (`Put hostilenetworks:prediction
+x1 in slot 0` after explicit `ctl select hostilenetworks:prediction`); every
+earlier headline leg stayed green in the same run. SELFTEST leg: `FAIL:
+expected 1 x hostilenetworks:overworld_prediction at 20,101,1; got 0
+([{"count":1,"item":"hostilenetworks:data_model"},{"count":1,"item":
+"hostilenetworks:prediction_matrix"}])` + EXIT:1, naming the observed slots.
+Mirrored logs: `ports/_shared/evidence/github-actions-probes/hostilenetworks/`
+`run-49875664284/` (RED mirror as `run-49861951318`; the failed GH attempt as
+`run-49867052141`; the Circle workflow logs as
+`run-19bed6ff-17dc-46c4-8e74-f68c3c0901e3`).
+
+Visual: screenshots read-open 1 frame(s), sha256 57064939f4ae6b3c65158859071721c39b3ba6280a63b88ac89948f84e5887b0, verdict recorded, PNGs deleted
+
+`hostilenetworks-chamber.png` (96,709 B, from the `e2e-shots-49875664284`
+artifact): the chamber's own screen rendered - the default panel, the four slot
+boxes with their items, and the drawn FE/progress/mode/model text lines -
+matching the parsed `menu slots: 4` assertion of the same leg. Read-open by the
+agent, then deleted locally; the manifest and this hash line are the text
+record.
+
+CI: backend=github (ROUTE_DECISION backend=github kind=full override=GHSLICE_BACKEND); first tried circle -> failed: E2E_HOME: unbound variable (pipeline 19bed6ff-17dc-46c4-8e74-f68c3c0901e3); fallback github
+
+Package: built twice with bare `cargo horizon-mod build`, byte-identical (cmp
+clean), deployed to the port root: **66,765 B**, sha256
+`6979442f5886ecee4f3c850d4d208a4ad4ba16ad52c6e534e87b2c2b31918e12`,
+version-inside 0.2.16 at `7ec3f5b`, 54 entries, `cargo horizon-mod check`
+exit 0, `fits` answers `7ec3f5b  made for`.
+
+Coverage delta: gap-3 family row "other models" - witch tested (unit table
+test + e2e phase 22 above) beside zombie, skeleton, creeper, spider, drowned,
+phantom, slime, cow, squid, pig, breeze, chicken and cod; the other 45 entity
+and 10 block models remain not ported. Gap 1 and gap 2 rows unchanged as
+quoted in the gate. No upstream defect found in this row (the notes-tail
+five-row shorthand was incomplete, not the jar).
+
+Skills: superpowers/using-superpowers,writing-plans,test-driven-development,systematic-debugging,verification-before-completion; BeautifulRust/rust-best-practices
+
+### Changelog 0.2.16 (2026-12-16)
+
+> **0.2.16 - the witch model.** Gains a fourteenth data model,
+> hostilenetworks:witch (sim cost 256 FE/t, Prediction Matrix input,
+> overworld prediction base drop; fabricator rows redstone x16,
+> glowstone_dust x16, sugar x32, stick x32, spider_eye x16 and
+> glass_bottle x16 - the optional reliquary:witch_hat row is left out, as
+> with the zombie). 44 unit tests; in game a self-aware witch model ran the
+> full loop twice (FE fell by exactly 239 x 256 each run, its predictions
+> fabricated redstone x16 on row 0 and glass_bottle x16 on row 5 with
+> redstone still x16 and the zombie, skeleton, creeper, spider, drowned,
+> phantom, slime, cow, squid, pig, breeze, chicken and cod outputs
+> unchanged) beside every earlier leg, with the inverted SELFTEST leg
+> failing as required. The harness also captures one read-open screenshot
+> of the chamber screen (visual-evidence gate). Still not ported:
+> kill-driven model data, attunement (still
+> blocked(no-player-handle-on-entity-interact) at this pin), the other 45
+> entity and 10 block models, the Deep Learner, the Data Center, Queue and
+> redstone modes.
+
+## Next slice
+
+Gap 3 continues: the next entity model row from the Gaps list line
+"3. The other 45 entity and 10 block models, their optional drops and the silk-touch
+`upgrade_conditions`." - take the next clean row (**glow_squid**, the direct sibling of
+the landed squid, from the jar `data/hostilenetworks/data_models/glow_squid.json`:
+`sim_cost` 32, input `prediction_matrix`, base drop `overworld_prediction`, one
+non-optional fabricator row `minecraft:glow_ink_sac` x32; re-derive all values from the
+jar at the gate, do not copy blindly). Tier fit: `machines` - one built-in table row in
+`runtime.rs` (`MODELS`), no new content, same chamber/fabricator assertions (sim_cost 32,
+so FE falls by 239 x 32 = 7648 per run). In-game assertion: a self-aware glow_squid model
+(`modelset ... 1254 hostilenetworks:glow_squid`, readout exact including `model
+hostilenetworks:glow_squid, tier self_aware, data 1254`) runs inference (FE -239 x 32
+exactly), its prediction with selection row 0 fabricates glow_ink_sac x32, and the
+zombie, skeleton, creeper, spider, drowned, phantom, slime, cow, squid, pig, breeze,
+chicken, cod and witch headline outputs stay unchanged; SELFTEST inversion still
+`EXIT:1` naming the observed slots.
+
+## Slice - glow_squid model row (0.2.17, 2026-12-16)
+
+Gap 3 continues (the "other 45 entity and 10 block models" line): the fifteenth model,
+`hostilenetworks:glow_squid`, the direct sibling of the landed squid. Carried: `sim_cost`
+32, Prediction Matrix input, `overworld_prediction` base drop x1, one fabricator row
+`minecraft:glow_ink_sac` x32. The optional `croptopia:glowing_calamari` row is left out
+(Croptopia is not ported), as with the zombie and the squid; `variants` is empty upstream,
+so the main row is the whole model.
+
+Jar re-derivation at the gate (the authority, not the notes shorthand):
+`data/hostilenetworks/data_models/glow_squid.json` in
+`HostileNeuralNetworks-1.21.1-6.5.1.jar` (sha1 `5e5db7d3…31b4` = the pack record):
+entity `minecraft:glow_squid`, `variants: []`, `sim_cost` 32, input
+`hostilenetworks:prediction_matrix`, `base_drop` `hostilenetworks:overworld_prediction` x1,
+fabricator rows `croptopia:glowing_calamari` x32 optional then `minecraft:glow_ink_sac` x32.
+Gate evidence `../_shared/evidence/hostilenetworks-glow_squid/gate.log`: notes-tail goal
+quoted, jar JSON lines 1-28, `LICENCE_GATE_EXIT:0` (MIT rank 0), `DISPATCH_GATE_EXIT:0`
+("OURS on main (status=ported): publish an Update, never an Add"), `PRECHECK_EXIT:3` (already
+ported - a continuation slice), manifest 0.2.16 at the gate, delivered package 66,765 B
+sha256 `6979442f…8e12`, registry PR #2620 `OPEN` `mergedAt: null` (`Update hostilenetworks
+0.2.16`, branch `submit/hostilenetworks-0.2.14`), main entry head 0.2.13
+(`672b1a8b…8912`), and 0.2.17 unused.
+
+What changed:
+- `src/runtime.rs`: the `GLOW_SQUID` const and its `MODELS` entry, plus the table test
+  `the_glow_squid_model_carries_upstreams_table` (name "Glow Squid", sim_cost 32, matrix
+  input, overworld base drop, exactly one fab row `glow_ink_sac` x32 and no second row).
+- `tools/e2e.sh`: phase 23 - a self-aware glow_squid model set (1254 data), one inference
+  run asserted at exactly -239 x 32 FE, the prediction carried with the held-stack
+  discipline, row 0 fabricated `glow_ink_sac` x32 with every earlier output asserted
+  unchanged (the two witch rows redstone/glass_bottle are moved to the inventory first
+  because the 4x4 output grid is full).
+- `horizon-mod.toml`: 0.2.16 -> 0.2.17. No content file changed; no new SDK symbol.
+
+TDD record (hosted, one RED then one GREEN):
+- RED run **49891280388** (GitHub; `ROUTE_DECISION backend=github kind=full`, GH core 89%):
+  fmt EXIT:0, baseline **44 passed**, the designed failure
+  `the_glow_squid_model_carries_upstreams_table ... FAILED` (`glow_squid is carried`,
+  runtime.rs:1186:62), unit **EXIT:101**. Its e2e leg still ended EXIT:0 on the 0.2.16
+  phases - the glow_squid e2e phase did not exist in that commit; red-first was the unit
+  test.
+- GREEN run **49901755521** (GitHub; `ROUTE_DECISION backend=github kind=full`, GH core
+  94%, `LEDGER_REMAINING=372611`): conclusion **success**, fmt EXIT:0, clippy EXIT:0, unit
+  **45 passed** EXIT:0, e2e PASS + EXIT:0.
+
+In-game glow_squid leg (mirrored `run-49901755521/e2e-human.log`):
+`== a glow_squid model runs the same loop (gap 3 subset, 0.2.17) ==`;
+`glow_squid model set: Simulation Chamber: 1395650 FE, runtime 0, predictions 1, mode
+inference, fail input, model hostilenetworks:glow_squid, tier self_aware, data 1254, slots
+[hostilenetworks:data_model x1, hostilenetworks:overworld_prediction x19]`;
+`after the glow_squid run: Simulation Chamber: 1388002 FE, … slots
+[hostilenetworks:data_model x1, hostilenetworks:overworld_prediction x20,
+hostilenetworks:prediction x1]` - exactly 7648 FE less (239 x 32); `putglow: Put
+hostilenetworks:prediction x1 in slot 0`; `after fabricating glow_squid row 0: Loot
+Fabricator: 654400 FE, runtime 0, selection -1, fail model, slots [minecraft:iron_ingot x8,
+minecraft:bone x24, minecraft:gunpowder x32, minecraft:string x32, minecraft:rotten_flesh
+x64, minecraft:copper_ingot x8, minecraft:phantom_membrane x8, minecraft:slime_ball x32,
+minecraft:slime_block x3, minecraft:beef x32, minecraft:leather x24, minecraft:ink_sac x32,
+minecraft:porkchop x32, minecraft:breeze_rod x16, minecraft:glow_ink_sac x32]` and
+`has(22,101,1) minecraft:glow_ink_sac x32: ok`. SELFTEST leg: `FAIL: expected 1 x
+hostilenetworks:overworld_prediction at 20,101,1; got 0
+([{"count":1,"item":"hostilenetworks:data_model"},{"count":1,"item":"hostilenetworks:prediction_matrix"}])`
++ EXIT:1, naming the observed slots.
+
+Visual: screenshots read-open 1 frame(s), sha256 aae9269b95cdc1fcdd292ce3b9ccebd95eb7af43d2c38ce45e879f287e5435da, verdict recorded, PNGs deleted
+
+`hostilenetworks-chamber.png` from the `e2e-shots-49901755521` artifact (mirrored to
+`../_shared/evidence/hostilenetworks/shots-49901755521/`): the chamber's own screen
+rendered - the default panel, the four slot boxes with their items and the drawn
+FE/progress/mode/model text lines - matching the parsed `menu slots: 4` assertion of the
+same leg. Read-open by the agent; the PNG was gone from the evidence directory when the
+delete step ran a minute later (another session's sweep - several agents share this
+machine), so the manifest and this hash line are the retained text record.
+
+CI: backend=github (ROUTE_DECISION backend=github kind=full); single backend: no other backend tried
+
+Package: built twice with bare `cargo horizon-mod build`, byte-identical (cmp clean),
+deployed to the port root: **66,941 B**, sha256
+`d39062e7edc220c9bc07b8046be10f868da545eea4f3d4326b8b132232dd2ceb`, version-inside 0.2.17
+at `7ec3f5b`, 54 entries, `cargo horizon-mod check` exit 0, `fits --build 7ec3f5b` answers
+`7ec3f5b  made for`. Receipt: `RECEIPT.md`.
+
+Coverage delta: gap-3 family row "other models" - glow_squid tested (unit table test + e2e
+phase 23 above) beside zombie, skeleton, creeper, spider, drowned, phantom, slime, cow,
+squid, pig, breeze, chicken, cod and witch; the other 44 entity and 10 block models remain
+not ported. Gap 1 stays `blocked(no-deep-learner-item-container)`, gap 2 stays
+`blocked(no-player-handle-on-entity-interact)` at this pin. No upstream defect found in
+this row (the optional croptopia row is a dependency exclusion, not a defect).
+
+Skills: superpowers/using-superpowers,writing-plans,test-driven-development,systematic-debugging,verification-before-completion; BeautifulRust/rust-best-practices
+
+### Changelog 0.2.17 (2026-12-16)
+
+> **0.2.17 - the glow_squid model.** Gains a fifteenth data model,
+> hostilenetworks:glow_squid (sim cost 32 FE/t, Prediction Matrix input, overworld
+> prediction base drop; one fabricator row glow_ink_sac x32 - the optional croptopia row
+> is left out, as with the zombie and the squid). 45 unit tests; in game a self-aware
+> glow_squid model ran inference (FE fell by exactly 239 x 32 = 7648), its prediction
+> fabricated glow_ink_sac x32 on row 0 with every earlier model output unchanged, beside
+> every earlier leg, with the inverted SELFTEST leg failing as required. Still not
+> ported: kill-driven model data, attunement (still
+> blocked(no-player-handle-on-entity-interact) at this pin), the other 44 entity and
+> 10 block models, the Deep Learner, the Data Center, Queue and redstone modes.
+
+## Next slice
+
+Gap 3 continues: the next entity model row from the Gaps list line
+"3. The other 45 entity and 10 block models, their optional drops and the silk-touch
+`upgrade_conditions`." - take the next clean row (**mooshroom**, from the jar
+`data/hostilenetworks/data_models/mooshroom.json`: `variants: []`, `sim_cost` 64, input
+`prediction_matrix`, base drop `overworld_prediction` x1, four non-optional fabricator
+rows `minecraft:beef` x32, `minecraft:leather` x24, `minecraft:red_mushroom` x16,
+`minecraft:brown_mushroom` x16; re-derive all values from the jar at the gate, do not
+copy blindly - `rabbit` is skipped for now because its `variants` names a Twilight Forest
+entity the port does not carry). Tier fit: `machines` - one built-in table row in
+`runtime.rs` (`MODELS`), no new content, same chamber/fabricator assertions (sim_cost 64,
+so FE falls by 239 x 64 = 15296 per run). In-game assertion: a self-aware mooshroom model
+(`modelset ... 1254 hostilenetworks:mooshroom`, readout exact including `model
+hostilenetworks:mooshroom, tier self_aware, data 1254`) runs inference (FE -239 x 64
+exactly); its prediction is carried with the held-stack discipline, the cow's beef x32 and
+leather x24 are taken to the inventory first (they would otherwise merge), then rows 0-3
+fabricate beef x32, leather x24, red_mushroom x16 and brown_mushroom x16 while the zombie,
+skeleton, creeper, spider, drowned, phantom, slime, cow, squid, pig, breeze, chicken, cod,
+witch and glow_squid headline outputs stay unchanged; SELFTEST inversion still `EXIT:1`
+naming the observed slots.

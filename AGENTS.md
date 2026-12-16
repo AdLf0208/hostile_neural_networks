@@ -21,6 +21,7 @@ not come back; its tree is kept as evidence in
 - The glue is one Part per machine (block entity, tick, screen, draw, click,
   menu button) plus declarations (container, energy, block entity type). Do not
   reintroduce per-hook files.
+Placement superseded by root AGENTS.md GH-primary ruling 2026-12-15: hosted pipeline first; local/remote fallback only per exact leg — placement lines below do not apply.
 - **Every build, test and lint runs in a `ports/tools/build-slot.sh` lease**, with
   `CARGO_INCREMENTAL=0`, `cd` inside the wrapped command, no `--target-dir`, no
   private `BUILD_SLOTS_DIR`. See `../_shared/build-slots-usage.md`.

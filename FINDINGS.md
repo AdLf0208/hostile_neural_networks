@@ -89,6 +89,21 @@ completing tick takes none.
 Reliquary mod is not in this pack's port list — left out, as upstream's
 `optional` flag intends).
 
+## Loot tables, models carried so far (0.2.8)
+
+- zombie (slice 1): above.
+- skeleton (0.2.4): sim 128, arrow x32 / bone x24 / skeleton_skull x4;
+  optional reliquary:rib_bone excluded.
+- creeper (0.2.5): sim 128, gunpowder x32 / creeper_head x4; optional
+  reliquary:catalyzing_gland excluded.
+- spider (0.2.6): sim 128, string x32 / spider_eye x16 / cobweb x4; optional
+  silentgear:fine_silk and reliquary:chelicerae excluded.
+- drowned (0.2.7): sim 128, rotten_flesh x64 / copper_ingot x8; no optional
+  rows upstream.
+- phantom (0.2.8): sim 128, phantom_membrane x8 only; no optional rows
+  upstream. All six share the prediction_matrix input and
+  overworld_prediction base drop.
+
 ## Loot tables, all carried models (for the next slices)
 
 The jar carries 58 entity models (vanilla + allthemodium, ars_nouveau,

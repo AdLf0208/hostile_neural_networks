@@ -304,8 +304,190 @@ pub const ZOMBIE: Model = Model {
     ],
 };
 
+/// `minecraft:skeleton` (gap 3 subset, 0.2.4). `reliquary:rib_bone` is
+/// `optional` upstream and is left out, as with the zombie.
+pub const SKELETON: Model = Model {
+    id: "hostilenetworks:skeleton",
+    name: "Skeleton",
+    sim_cost: 128,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:arrow", 32),
+        ("minecraft:bone", 24),
+        ("minecraft:skeleton_skull", 4),
+    ],
+};
+
+/// `minecraft:creeper` (gap 3 subset, 0.2.5). `reliquary:catalyzing_gland`
+/// is `optional` upstream and is left out, as with the zombie and skeleton.
+pub const CREEPER: Model = Model {
+    id: "hostilenetworks:creeper",
+    name: "Creeper",
+    sim_cost: 128,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:gunpowder", 32), ("minecraft:creeper_head", 4)],
+};
+
+/// `minecraft:spider` (gap 3 subset, 0.2.6). `silentgear:fine_silk` and
+/// `reliquary:chelicerae` are `optional` upstream and are left out, as with
+/// the zombie and skeleton.
+pub const SPIDER: Model = Model {
+    id: "hostilenetworks:spider",
+    name: "Spider",
+    sim_cost: 128,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:string", 32),
+        ("minecraft:spider_eye", 16),
+        ("minecraft:cobweb", 4),
+    ],
+};
+
+/// `minecraft:drowned` (gap 3 subset, 0.2.7). No optional rows upstream.
+pub const DROWNED: Model = Model {
+    id: "hostilenetworks:drowned",
+    name: "Drowned",
+    sim_cost: 128,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:rotten_flesh", 64),
+        ("minecraft:copper_ingot", 8),
+    ],
+};
+
+/// `minecraft:phantom` (gap 3 subset, 0.2.8). No optional rows upstream.
+pub const PHANTOM: Model = Model {
+    id: "hostilenetworks:phantom",
+    name: "Phantom",
+    sim_cost: 128,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:phantom_membrane", 8)],
+};
+
+/// `minecraft:slime` (gap 3 subset, 0.2.9). `reliquary:slime_pearl` is
+/// `optional` upstream and is left out, as with the zombie; the tconstruct
+/// and twilightforest variant entity ids are not carried (attunement stays
+/// blocked, so only the main `minecraft:slime` row is modelled).
+pub const SLIME: Model = Model {
+    id: "hostilenetworks:slime",
+    name: "Slime",
+    sim_cost: 128,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:slime_ball", 32), ("minecraft:slime_block", 3)],
+};
+
+/// `minecraft:cow` (gap 3 subset, 0.2.10). `hexerei:animal_fat` is
+/// `optional` upstream and is left out, as with the zombie.
+pub const COW: Model = Model {
+    id: "hostilenetworks:cow",
+    name: "Cow",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:beef", 32), ("minecraft:leather", 24)],
+};
+
+/// `minecraft:squid` (gap 3 subset, 0.2.11). `croptopia:calamari` and
+/// `reliquary:squid_beak` are `optional` upstream and are left out, as
+/// with the zombie; ink_sac is the only non-optional row.
+pub const SQUID: Model = Model {
+    id: "hostilenetworks:squid",
+    name: "Squid",
+    sim_cost: 32,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:ink_sac", 32)],
+};
+
+/// `minecraft:pig` (gap 3 subset, 0.2.12). `hexerei:animal_fat` is
+/// `optional` upstream and is left out, as with the cow; the
+/// twilightforest and naturalist boar variant ids are not carried
+/// (attunement stays blocked, so only the main `minecraft:pig` row is
+/// modelled).
+pub const PIG: Model = Model {
+    id: "hostilenetworks:pig",
+    name: "Pig",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:porkchop", 32)],
+};
+
+/// `minecraft:breeze` (gap 3 subset, 0.2.13). No optional rows upstream.
+pub const BREEZE: Model = Model {
+    id: "hostilenetworks:breeze",
+    name: "Breeze",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:breeze_rod", 16)],
+};
+
+/// `minecraft:chicken` (gap 3 subset, 0.2.14). No optional rows upstream;
+/// the twilightforest penguin variant id is not carried (attunement stays
+/// blocked, so only the main `minecraft:chicken` row is modelled).
+pub const CHICKEN: Model = Model {
+    id: "hostilenetworks:chicken",
+    name: "Chicken",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:chicken", 32), ("minecraft:feather", 24)],
+};
+
+/// `minecraft:cod` (gap 3 subset, 0.2.15). `croptopia:roe` is `optional`
+/// upstream and is left out, as with the zombie; no variants are carried.
+pub const COD: Model = Model {
+    id: "hostilenetworks:cod",
+    name: "Cod",
+    sim_cost: 32,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:cod", 32), ("minecraft:bone_meal", 2)],
+};
+
+/// `minecraft:witch` (gap 3 subset, 0.2.16). `reliquary:witch_hat` is
+/// `optional` upstream and is left out, as with the zombie; `variants` is
+/// empty upstream, so the main row is the whole model.
+pub const WITCH: Model = Model {
+    id: "hostilenetworks:witch",
+    name: "Witch",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:redstone", 16),
+        ("minecraft:glowstone_dust", 16),
+        ("minecraft:sugar", 32),
+        ("minecraft:stick", 32),
+        ("minecraft:spider_eye", 16),
+        ("minecraft:glass_bottle", 16),
+    ],
+};
+
+/// `minecraft:glow_squid` (gap 3 subset, 0.2.17). `croptopia:glowing_calamari`
+/// is `optional` upstream and is left out, as with the squid; glow_ink_sac
+/// is the only non-optional row.
+pub const GLOW_SQUID: Model = Model {
+    id: "hostilenetworks:glow_squid",
+    name: "Glow Squid",
+    sim_cost: 32,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:glow_ink_sac", 32)],
+};
+
 /// Every model this slice knows.
-pub const MODELS: &[Model] = &[ZOMBIE];
+pub const MODELS: &[Model] = &[
+    ZOMBIE, SKELETON, CREEPER, SPIDER, DROWNED, PHANTOM, SLIME, COW, SQUID, PIG, BREEZE, CHICKEN,
+    COD, WITCH, GLOW_SQUID,
+];
 
 /// The model an id names, when the slice carries it.
 #[must_use]
@@ -857,6 +1039,306 @@ mod tests {
         );
         assert_eq!(fab_drop(zombie, 4), None);
         assert!(model("hostilenetworks:nope").is_none());
+    }
+
+    #[test]
+    fn the_skeleton_model_carries_upstreams_table() {
+        let skeleton = model("hostilenetworks:skeleton").expect("skeleton is carried");
+        assert_eq!(skeleton.name, "Skeleton");
+        assert_eq!(skeleton.sim_cost, 128);
+        assert_eq!(skeleton.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            skeleton.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(skeleton.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(skeleton, 0),
+            Some(ItemCount::new("minecraft:arrow", 32))
+        );
+        assert_eq!(
+            fab_drop(skeleton, 1),
+            Some(ItemCount::new("minecraft:bone", 24))
+        );
+        assert_eq!(
+            fab_drop(skeleton, 2),
+            Some(ItemCount::new("minecraft:skeleton_skull", 4))
+        );
+        assert_eq!(fab_drop(skeleton, 3), None);
+    }
+
+    #[test]
+    fn the_creeper_model_carries_upstreams_table() {
+        let creeper = model("hostilenetworks:creeper").expect("creeper is carried");
+        assert_eq!(creeper.name, "Creeper");
+        assert_eq!(creeper.sim_cost, 128);
+        assert_eq!(creeper.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(creeper.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(creeper.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(creeper, 0),
+            Some(ItemCount::new("minecraft:gunpowder", 32))
+        );
+        assert_eq!(
+            fab_drop(creeper, 1),
+            Some(ItemCount::new("minecraft:creeper_head", 4))
+        );
+        assert_eq!(fab_drop(creeper, 2), None);
+    }
+
+    #[test]
+    fn the_spider_model_carries_upstreams_table() {
+        let spider = model("hostilenetworks:spider").expect("spider is carried");
+        assert_eq!(spider.name, "Spider");
+        assert_eq!(spider.sim_cost, 128);
+        assert_eq!(spider.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(spider.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(spider.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(spider, 0),
+            Some(ItemCount::new("minecraft:string", 32))
+        );
+        assert_eq!(
+            fab_drop(spider, 1),
+            Some(ItemCount::new("minecraft:spider_eye", 16))
+        );
+        assert_eq!(
+            fab_drop(spider, 2),
+            Some(ItemCount::new("minecraft:cobweb", 4))
+        );
+        assert_eq!(fab_drop(spider, 3), None);
+    }
+
+    #[test]
+    fn the_drowned_model_carries_upstreams_table() {
+        let drowned = model("hostilenetworks:drowned").expect("drowned is carried");
+        assert_eq!(drowned.name, "Drowned");
+        assert_eq!(drowned.sim_cost, 128);
+        assert_eq!(drowned.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(drowned.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(drowned.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(drowned, 0),
+            Some(ItemCount::new("minecraft:rotten_flesh", 64))
+        );
+        assert_eq!(
+            fab_drop(drowned, 1),
+            Some(ItemCount::new("minecraft:copper_ingot", 8))
+        );
+        assert_eq!(fab_drop(drowned, 2), None);
+    }
+
+    #[test]
+    fn the_phantom_model_carries_upstreams_table() {
+        let phantom = model("hostilenetworks:phantom").expect("phantom is carried");
+        assert_eq!(phantom.name, "Phantom");
+        assert_eq!(phantom.sim_cost, 128);
+        assert_eq!(phantom.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(phantom.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(phantom.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(phantom, 0),
+            Some(ItemCount::new("minecraft:phantom_membrane", 8))
+        );
+        assert_eq!(fab_drop(phantom, 1), None);
+    }
+
+    #[test]
+    fn the_slime_model_carries_upstreams_table() {
+        let slime = model("hostilenetworks:slime").expect("slime is carried");
+        assert_eq!(slime.name, "Slime");
+        assert_eq!(slime.sim_cost, 128);
+        assert_eq!(slime.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(slime.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(slime.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(slime, 0),
+            Some(ItemCount::new("minecraft:slime_ball", 32))
+        );
+        assert_eq!(
+            fab_drop(slime, 1),
+            Some(ItemCount::new("minecraft:slime_block", 3))
+        );
+        assert_eq!(fab_drop(slime, 2), None);
+    }
+
+    #[test]
+    fn the_cow_model_carries_upstreams_table() {
+        let cow = model("hostilenetworks:cow").expect("cow is carried");
+        assert_eq!(cow.name, "Cow");
+        assert_eq!(cow.sim_cost, 64);
+        assert_eq!(cow.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(cow.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(cow.fab_drops.len(), 2);
+        assert_eq!(fab_drop(cow, 0), Some(ItemCount::new("minecraft:beef", 32)));
+        assert_eq!(
+            fab_drop(cow, 1),
+            Some(ItemCount::new("minecraft:leather", 24))
+        );
+        assert_eq!(fab_drop(cow, 2), None);
+    }
+
+    #[test]
+    fn the_mooshroom_model_carries_upstreams_table() {
+        let mooshroom = model("hostilenetworks:mooshroom").expect("mooshroom is carried");
+        assert_eq!(mooshroom.name, "Mooshroom");
+        assert_eq!(mooshroom.sim_cost, 64);
+        assert_eq!(mooshroom.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            mooshroom.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(mooshroom.fab_drops.len(), 4);
+        assert_eq!(
+            fab_drop(mooshroom, 0),
+            Some(ItemCount::new("minecraft:beef", 32))
+        );
+        assert_eq!(
+            fab_drop(mooshroom, 1),
+            Some(ItemCount::new("minecraft:leather", 24))
+        );
+        assert_eq!(
+            fab_drop(mooshroom, 2),
+            Some(ItemCount::new("minecraft:red_mushroom", 16))
+        );
+        assert_eq!(
+            fab_drop(mooshroom, 3),
+            Some(ItemCount::new("minecraft:brown_mushroom", 16))
+        );
+        assert_eq!(fab_drop(mooshroom, 4), None);
+    }
+
+    #[test]
+    fn the_squid_model_carries_upstreams_table() {
+        let squid = model("hostilenetworks:squid").expect("squid is carried");
+        assert_eq!(squid.name, "Squid");
+        assert_eq!(squid.sim_cost, 32);
+        assert_eq!(squid.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(squid.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(squid.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(squid, 0),
+            Some(ItemCount::new("minecraft:ink_sac", 32))
+        );
+        assert_eq!(fab_drop(squid, 1), None);
+    }
+
+    #[test]
+    fn the_glow_squid_model_carries_upstreams_table() {
+        let glow_squid = model("hostilenetworks:glow_squid").expect("glow_squid is carried");
+        assert_eq!(glow_squid.name, "Glow Squid");
+        assert_eq!(glow_squid.sim_cost, 32);
+        assert_eq!(glow_squid.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            glow_squid.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(glow_squid.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(glow_squid, 0),
+            Some(ItemCount::new("minecraft:glow_ink_sac", 32))
+        );
+        assert_eq!(fab_drop(glow_squid, 1), None);
+    }
+
+    #[test]
+    fn the_pig_model_carries_upstreams_table() {
+        let pig = model("hostilenetworks:pig").expect("pig is carried");
+        assert_eq!(pig.name, "Pig");
+        assert_eq!(pig.sim_cost, 64);
+        assert_eq!(pig.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(pig.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(pig.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(pig, 0),
+            Some(ItemCount::new("minecraft:porkchop", 32))
+        );
+        assert_eq!(fab_drop(pig, 1), None);
+    }
+
+    #[test]
+    fn the_breeze_model_carries_upstreams_table() {
+        let breeze = model("hostilenetworks:breeze").expect("breeze is carried");
+        assert_eq!(breeze.name, "Breeze");
+        assert_eq!(breeze.sim_cost, 256);
+        assert_eq!(breeze.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(breeze.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(breeze.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(breeze, 0),
+            Some(ItemCount::new("minecraft:breeze_rod", 16))
+        );
+        assert_eq!(fab_drop(breeze, 1), None);
+    }
+
+    #[test]
+    fn the_chicken_model_carries_upstreams_table() {
+        let chicken = model("hostilenetworks:chicken").expect("chicken is carried");
+        assert_eq!(chicken.name, "Chicken");
+        assert_eq!(chicken.sim_cost, 64);
+        assert_eq!(chicken.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(chicken.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(chicken.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(chicken, 0),
+            Some(ItemCount::new("minecraft:chicken", 32))
+        );
+        assert_eq!(
+            fab_drop(chicken, 1),
+            Some(ItemCount::new("minecraft:feather", 24))
+        );
+        assert_eq!(fab_drop(chicken, 2), None);
+    }
+
+    #[test]
+    fn the_cod_model_carries_upstreams_table() {
+        let cod = model("hostilenetworks:cod").expect("cod is carried");
+        assert_eq!(cod.name, "Cod");
+        assert_eq!(cod.sim_cost, 32);
+        assert_eq!(cod.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(cod.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(cod.fab_drops.len(), 2);
+        assert_eq!(fab_drop(cod, 0), Some(ItemCount::new("minecraft:cod", 32)));
+        assert_eq!(
+            fab_drop(cod, 1),
+            Some(ItemCount::new("minecraft:bone_meal", 2))
+        );
+        assert_eq!(fab_drop(cod, 2), None);
+    }
+
+    #[test]
+    fn the_witch_model_carries_upstreams_table() {
+        let witch = model("hostilenetworks:witch").expect("witch is carried");
+        assert_eq!(witch.name, "Witch");
+        assert_eq!(witch.sim_cost, 256);
+        assert_eq!(witch.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(witch.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(witch.fab_drops.len(), 6);
+        assert_eq!(
+            fab_drop(witch, 0),
+            Some(ItemCount::new("minecraft:redstone", 16))
+        );
+        assert_eq!(
+            fab_drop(witch, 1),
+            Some(ItemCount::new("minecraft:glowstone_dust", 16))
+        );
+        assert_eq!(
+            fab_drop(witch, 2),
+            Some(ItemCount::new("minecraft:sugar", 32))
+        );
+        assert_eq!(
+            fab_drop(witch, 3),
+            Some(ItemCount::new("minecraft:stick", 32))
+        );
+        assert_eq!(
+            fab_drop(witch, 4),
+            Some(ItemCount::new("minecraft:spider_eye", 16))
+        );
+        assert_eq!(
+            fab_drop(witch, 5),
+            Some(ItemCount::new("minecraft:glass_bottle", 16))
+        );
+        assert_eq!(fab_drop(witch, 6), None);
     }
 
     #[test]

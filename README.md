@@ -1,4 +1,4 @@
-# Hostile Neural Networks for Horizon — slice 1
+# Hostile Neural Networks for Horizon
 
 The **Simulation Chamber → Prediction → Loot Fabricator** loop of Hostile Neural
 Networks 6.5.1 (MIT, `Shadows-of-Fire/Hostile-Neural-Networks`), rewritten in
@@ -10,8 +10,7 @@ textures, lang, menus, recipes and loot tables are the `assets/` and `data/`
 here, and the behaviour is the one `impl mod_api::Hooks` in `src/lib.rs`.
 
 - `src/runtime.rs` — the pure rules (model tiers, the chamber's run, the
-  fabricator's production), byte-identical to the retired `.hnmod` bundle's
-  `runtime.rs`, with its 16 tests.
+  fabricator's production, the carried model table), with its 35 tests.
 - `src/support.rs` — the glue: each machine's block entity, tick, screen, draw,
   click and menu button as one **Part**, its slots/FE buffer/menu as
   **declarations**, the item components, and the `/hostilenetworks` harness
@@ -26,12 +25,15 @@ Predictions (2,000,000 FE buffer, 240-tick inference runs), and the Loot
 Fabricator turns a Prediction into the model's real drops (60 ticks, 256 FE a
 tick, 16 outputs, a palette on its own screen). **Training mode** is the chamber's other half: a 300-tick run at 1.2× the energy adds one data to the
 model and produces no loot, and a self-aware model is refused (`cannot_train`).
-The zombie model's table is carried.
+Fifteen model tables are carried (zombie, skeleton, creeper, spider, drowned,
+phantom, slime, cow, squid, pig, breeze, chicken, cod, witch, glow_squid), each
+optional upstream row excluded because its mod is not ported.
 
 Not yet ported: kill-driven model data (upstream upgrades models inside a Deep
 Learner, so this needs that item first), blank-model attunement (blocked: the
-pin's entity-interaction events carry no player), the 68 other models, the Deep
-Learner, the Data Center and its Queue mode, the redstone modes and a faithful
+pin's entity-interaction events carry no player), the other 44 entity and
+10 block models, the Deep Learner, the Data Center and its Queue mode, the
+redstone modes and a faithful
 custom GUI background. See [`notes.md`](notes.md) for the full gap list, the
 deviations, the coverage table and the helper→hook map.
 
@@ -46,26 +48,20 @@ MIT allows derivatives, approval is still required.
   [`../_shared/evidence/hostilenetworks/`](../_shared/evidence/hostilenetworks/) and
   [`../_shared/evidence/hostilenetworks-e2e/`](../_shared/evidence/hostilenetworks-e2e/)
 
-Pinned to SDK `0a875da91dbb0fdcb7ba8c42c11341aa229af51a` / mixins
-`e59da9094f0c2fdda6c627fe9eff22dec6a906f0` for game 26.3. Compiles and packages
-through the campaign's build slot (the port's `.horizon/sdk` is fetched per clone,
-so the SDK ladder runs locally with `BUILD_LOCAL=1`):
+Pinned to SDK `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` / mixins
+`e59da9094f0c2fdda6c627fe9eff22dec6a906f0` for game 26.3 (launcher 0.2.110).
+The slice pipeline is GitHub Actions (`test/github-actions-hostilenetworks` in
+`AdLf0208/hostile_neural_networks`) via `ports/tools/gh-slice.sh`:
 
 ```sh
-ports/tools/build-slot.sh run --job hostilenetworks-sdk --port ports/hostilenetworks --step test -- \
-    bash -c 'cd ports/hostilenetworks && cargo test --offline'
-ports/tools/build-slot.sh run --job hostilenetworks-sdk --port ports/hostilenetworks --step build -- \
-    bash -c 'cd ports/hostilenetworks && rm -f Cargo.lock && cargo horizon-mod build'
+bash ports/tools/gh-slice.sh prepare hostilenetworks    # test branch from main + exact slice bytes
+bash ports/tools/gh-slice.sh dispatch hostilenetworks   # prints RUN_ID
+bash ports/tools/gh-slice.sh watch-bg hostilenetworks <run-id>
+bash ports/tools/gh-slice.sh await hostilenetworks <run-id>
+bash ports/tools/gh-slice.sh mirror hostilenetworks <run-id>
 ```
 
-The in-game check runs on the launcher's Nightly at the pin:
-
-```sh
-ports/tools/launcher-game.sh build hostilenetworks
-eval "$(ports/tools/launcher-game.sh env hostilenetworks)"
-ports/tools/build-slot.sh run --job e2e-hostilenetworks --port ports/hostilenetworks \
-    --step e2e -- bash ports/hostilenetworks/tools/e2e.sh
-```
-
-The current legs are `PASS` + `EXIT:0`, control `EXIT:1`, `SELFTEST=1` `EXIT:1` and
-`NEGATIVE=1` `EXIT:1` in `../_shared/evidence/hostilenetworks-e2e/`.
+The in-game leg runs inside that hosted workflow (`tools/e2e.sh` on the
+branch: ladder, native build, then the harness). The 0.2.17 legs are `PASS` +
+`EXIT:0` and `SELFTEST=1` `EXIT:1` in
+`../_shared/evidence/github-actions-probes/hostilenetworks/run-49901755521/`.
