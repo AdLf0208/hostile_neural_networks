@@ -14,6 +14,60 @@ Exits 1 with the observed result on the first mismatch.
 import json
 import subprocess
 import sys
+from pathlib import Path
+
+# Ingredient tags a carried living_matter recipe may name -> one concrete item
+# the harness can hand over. An unknown tag is a hard error, never a guess.
+TAG_ITEMS = {"minecraft:leaves": "minecraft:oak_leaves"}
+
+
+def living_matter_recipes():
+    """Every carried living_matter recipe as (name, output, count, cells).
+
+    The port's own data files are the table: a recipe that is carried is
+    crafted, so a dead carried recipe cannot pass silently.
+    """
+    root = Path(__file__).resolve().parent.parent / "data/hostilenetworks/recipe/living_matter"
+    found = []
+    for path in sorted(root.rglob("*.json")):
+        recipe = json.loads(path.read_text())
+        kind = recipe["type"]
+        result = recipe["result"]
+        cells = {}
+        if kind == "minecraft:crafting_shapeless":
+            for i, ingredient in enumerate(recipe["ingredients"]):
+                cells[(i // 3, i % 3)] = resolve(ingredient, path)
+        elif kind == "minecraft:crafting_shaped":
+            for row, pattern in enumerate(recipe["pattern"]):
+                for column, key in enumerate(pattern):
+                    if key != " ":
+                        cells[(row, column)] = resolve(recipe["key"][key], path)
+        else:
+            raise SystemExit(f"{path}: unsupported recipe type {kind}")
+        found.append((path.name, result["id"], result["count"], cells))
+    if not found:
+        raise SystemExit(f"no living_matter recipes under {root}")
+    return found
+
+
+def resolve(ingredient, path):
+    if isinstance(ingredient, str):
+        # 26.3 writes a tag ingredient as "#<tag>"; map it to one concrete item.
+        if ingredient.startswith("#"):
+            tag = ingredient[1:]
+            if tag not in TAG_ITEMS:
+                raise SystemExit(f"{path}: no harness item mapped for tag {tag}")
+            return TAG_ITEMS[tag]
+        return ingredient
+    if "item" in ingredient:
+        return ingredient["item"]
+    if "tag" in ingredient:
+        tag = ingredient["tag"]
+        if tag not in TAG_ITEMS:
+            raise SystemExit(f"{path}: no harness item mapped for tag {tag}")
+        return TAG_ITEMS[tag]
+    raise SystemExit(f"{path}: unsupported ingredient {ingredient}")
+
 
 # recipe file -> (output, count, {(row, column): item})
 RECIPES = [
@@ -136,7 +190,7 @@ def main():
 
     failures = []
 
-    for name, output, count, cells in RECIPES:
+    for name, output, count, cells in RECIPES + living_matter_recipes():
         target = grid(cells)
         setup(ingredients(cells))
         for item in dict.fromkeys(cells.values()):
@@ -186,8 +240,8 @@ def main():
             print(f"FAIL: {failure}", file=sys.stderr)
         raise SystemExit(1)
     print(
-        "recipe PASS: all three carried recipes craft their declared output and count "
-        "and consume their ingredients; comparator-alone and missing-clay controls stay empty"
+        "recipe PASS: every carried recipe crafts its declared output and count "
+        "and consumes its ingredients; comparator-alone and missing-clay controls stay empty"
     )
 
 

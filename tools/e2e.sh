@@ -68,6 +68,137 @@
 #     FE -239x32; row 0 (its only row) fabricates glow_ink_sac x32, prior outputs unchanged
 #     (the redstone and glass_bottle stacks move to the inventory first: the 4x4 outputs
 #     are full again).
+# 24. a mooshroom model (gap 3 subset, 0.2.18) likewise, four times: typed
+#     `hostilenetworks:mooshroom`, FE -239x64 per run; rows 0-3 fabricate beef x32,
+#     leather x24, red_mushroom x16 and brown_mushroom x16, prior outputs unchanged
+#     (the cow's beef and leather plus the zombie's iron ingot move to the inventory
+#     first: four new rows need four free output slots).
+# 25. a snow_golem model (gap 3 subset, 0.2.19) likewise: typed
+#     `hostilenetworks:snow_golem`, FE -239x64; row 0 (its only row) fabricates
+#     snowball x32, prior outputs unchanged (brown_mushroom x16 moves to the
+#     inventory first: the 4x4 outputs are full after the mooshroom rows).
+# 26. an iron_golem model (gap 3 subset, 0.2.20) likewise, twice: typed
+#     `hostilenetworks:iron_golem`, FE -239x1024 per run; row 0 fabricates
+#     iron_ingot x32, a second prediction with row 1 fabricates poppy x24,
+#     prior outputs unchanged (the two snowball stacks move to the inventory
+#     first: the 4x4 outputs are full again).
+# 27. an evoker model (gap 3 subset, 0.2.21) likewise, twice: typed
+#     `hostilenetworks:evoker`, FE -239x1024 per run; row 0 fabricates
+#     totem_of_undying x2, a second prediction with row 1 fabricates emerald
+#     x16, prior outputs unchanged (three stacks move to the inventory first:
+#     the 4x4 outputs are full again).
+# 28. a vindicator model (gap 3 subset, 0.2.22) likewise, twice: typed
+#     `hostilenetworks:vindicator`, FE -239x512 per run; row 0 fabricates
+#     emerald x8, a second prediction with row 1 fabricates iron_axe x1,
+#     prior outputs unchanged (the totem and emerald stacks move to the
+#     inventory first: the 4x4 outputs are full again).
+# 29. a polar_bear model (gap 3 subset, 0.2.23) likewise, twice: typed
+#     `hostilenetworks:polar_bear`, FE -239x64 per run; row 0 fabricates
+#     cod x32, a second prediction with row 1 fabricates salmon x8,
+#     prior outputs unchanged (the emerald and iron_axe stacks move to the
+#     inventory first: the 4x4 outputs are full again; the optional
+#     potionsmaster row is excluded, so salmon is row 1).
+# 30. a guardian model (gap 3 subset, 0.2.24) likewise, twice: typed
+#     `hostilenetworks:guardian`, FE -239x256 per run; row 0 fabricates
+#     cod x24, a second prediction with row 1 fabricates prismarine_crystals
+#     x16, prior outputs unchanged (the polar_bear cod and salmon stacks move
+#     to the inventory first - guardian row 0 is cod and would otherwise merge;
+#     the optional reliquary row is excluded, so prismarine_crystals is row 1).
+# 31. an elder_guardian model (gap 3 subset, 0.2.25) likewise, seven times:
+#     typed `hostilenetworks:elder_guardian`, FE -239x1024 per run; rows 0-6
+#     fabricate cod x16, salmon x2, pufferfish x2, tropical_fish x2,
+#     prismarine_crystals x8, prismarine_shard x24 and wet_sponge x32, prior
+#     outputs unchanged (seven stacks move to the inventory first: the 4x4
+#     outputs are full; cod and prismarine_crystals are parked so their rows
+#     do not merge into the guardian stacks).
+# 32. a rabbit model (gap 3 subset, 0.2.26) likewise, three times: typed
+#     `hostilenetworks:rabbit`, FE -239x64 per run; rows 0-2 fabricate
+#     rabbit_hide x32, rabbit x32 and rabbit_foot x8, prior outputs unchanged
+#     (three stacks move to the inventory first: the 4x4 outputs are full).
+# 33. a blaze model (gap 7 subset, 0.2.27): typed `hostilenetworks:blaze`,
+#     FE -239x256; the base-drop slot is emptied first because the run banks the
+#     newly carried `hostilenetworks:nether_prediction` (a different item than
+#     the earlier runs' overworld_prediction), and its prediction fabricates
+#     blaze_rod x16 (row 0, its only row). The blaze_rod living_matter recipe
+#     (bone + 2 nether_prediction) crafts in the recipe phase with the other 21
+#     carried living_matter recipes (the twilight ones need twilight_prediction).
+# 34. a magma_cube model (gap 3 subset, 0.2.28): typed
+#     `hostilenetworks:magma_cube`, FE -239x256; its run banks a second
+#     `nether_prediction` (merging with the blaze run's stack), and its
+#     prediction fabricates magma_cream x32 (row 0, its only row) with the
+#     blaze_rod and every earlier output unchanged (one stack moves to the
+#     inventory first: the 4x4 outputs are full; the optional reliquary
+#     molten_core row is excluded).
+# 35. a ghast model (gap 3 subset, 0.2.29) likewise, twice: typed
+#     `hostilenetworks:ghast`, FE -239x256 per run; the runs bank a third and
+#     fourth nether_prediction, rows 0-1 fabricate ghast_tear x16 and gunpowder
+#     x32, prior outputs unchanged (two stacks move to the inventory first: the
+#     4x4 outputs are full; the optional reliquary catalyzing_gland row is
+#     excluded).
+# 36. a shulker model (gap 3 subset, 0.2.30) likewise, twice: typed
+#     `hostilenetworks:shulker`, FE -239x512 per run; the base-drop slot is
+#     emptied first (its nether_prediction cannot merge with end_prediction),
+#     the runs bank end_prediction, rows 0-1 fabricate shulker_shell x8 and
+#     end_rod x4, prior outputs unchanged (two stacks move to the inventory
+#     first: the 4x4 outputs are full).
+# 37. a wither_skeleton model (gap 3 subset, 0.2.31) likewise, three times:
+#     typed `hostilenetworks:wither_skeleton`, FE -239x768 per run; the
+#     base-drop slot is emptied first (its end_prediction cannot merge with
+#     nether_prediction), the runs bank nether_prediction, rows 0-2 fabricate
+#     bone x24, coal x32 and wither_skeleton_skull x3, prior outputs unchanged
+#     (three stacks move to the inventory first: the 4x4 outputs are full; the
+#     bone stack is parked so row 0 cannot merge into the skeleton's bone; the
+#     optional wstweaks and reliquary rows are excluded).
+# 38. a wither model (gap 3 subset, 0.2.32) likewise, twice: typed
+#     `hostilenetworks:wither`, FE -239x2560 per run (the chamber is charged
+#     back to its 2,000,000 cap first); the base-drop slot is emptied first
+#     (its nether_prediction cannot merge with end_prediction), the runs bank
+#     end_prediction, row 0 (its only row) fabricates nether_star x1, prior
+#     outputs unchanged (one stack moves to the inventory first: the 4x4
+#     outputs are full).
+# 39. an enderman model (gap 3 subset, 0.2.33) likewise, twice: typed
+#     `hostilenetworks:enderman`, FE -239x512 per run (the chamber is charged
+#     back to its 2,000,000 cap first); the base-drop slot is NOT emptied - it
+#     holds the wither runs' end_prediction x2 and the runs bank the same item,
+#     so it merges (asserted base_before + row + 1), rows 0-1 fabricate
+#     ender_pearl x16 and end_crystal x1, prior outputs unchanged (two stacks
+#     move to the inventory first: the 4x4 outputs are full; the endermanoverhaul
+#     `variants` are not carried and the optional evilcraft/reliquary rows are
+#     excluded).
+# 40. an ender_dragon model (gap 3 subset, 0.2.34) likewise, twice: typed
+#     `hostilenetworks:ender_dragon`, FE 2000000 -> 1021056 -> 42112 (exactly
+#     -239x4096 per run; the chamber is charged back to its 2,000,000 cap
+#     first); the base-drop slot is NOT emptied - it holds the enderman runs'
+#     end_prediction x4 and the runs bank the same item, so it merges (asserted
+#     base_before + row + 1), rows 0-1 fabricate dragon_breath x16 and
+#     dragon_egg x1, prior outputs unchanged (two stacks move to the inventory
+#     first: the 4x4 outputs are full).
+# 41. a warden model (gap 3 subset, 0.2.35) likewise, twice: typed
+#     `hostilenetworks:warden`, FE -239x2560 per run (the chamber is charged
+#     back to its 2,000,000 cap first); the base-drop slot is NOT emptied - it
+#     holds the ender_dragon runs' end_prediction x6 and the runs bank the same
+#     item, so it merges (asserted base_before + row + 1), rows 0-1 fabricate
+#     echo_shard x2 and sculk_catalyst x4, prior outputs unchanged (two stacks
+#     move to the inventory first: the 4x4 outputs are full; the deeperdarker
+#     and apothic_enchanting rows are optional upstream and excluded).
+# 42. a zombified_piglin model (gap 3 subset, 0.2.36) likewise, twice: typed
+#     `hostilenetworks:zombified_piglin`, FE -239x256 per run (the chamber is
+#     charged back to its 2,000,000 cap first); the base-drop slot is emptied
+#     first (it holds the warden runs' end_prediction x8, a different item than
+#     nether_prediction), the runs bank nether_prediction x1 then x2, rows 0-1
+#     fabricate rotten_flesh x64 and gold_ingot x8, prior outputs unchanged
+#     (two stacks move to the inventory first: the 4x4 outputs are full; the
+#     minecraft:piglin variant is not carried, so the two rows are the whole
+#     model).
+# 43. a hoglin model (gap 3 subset, 0.2.37) likewise, twice: typed
+#     `hostilenetworks:hoglin`, FE -239x256 per run (the chamber is charged
+#     back to its 2,000,000 cap first); the base-drop slot is NOT emptied - it
+#     holds the zombified_piglin runs' nether_prediction x2 and the runs bank
+#     the same item, so it merges (asserted base_before + row + 1), rows 0-1
+#     fabricate porkchop x32 and leather x16, prior outputs unchanged (two
+#     old stacks move to the inventory first: the 4x4 outputs are full; the
+#     minecraft:zoglin variant is not carried, so the two rows are the whole
+#     model).
 #
 # SELFTEST=1 flips the chamber assertion (it must FAIL), proving the check can fail.
 # NEGATIVE=1 flips the training-mode assertion (a training run must NOT upgrade the model), so the
@@ -78,8 +209,8 @@
 set -euo pipefail
 export LC_ALL=C
 
-CLONE=/home/adlf/Desktop/all_the_mods_10_rust_rewrite
-PORT=$CLONE/ports/hostilenetworks
+CLONE=${CLONE:-$PWD}
+PORT=${PORT:-$CLONE}
 CTL=${CTL:-$(command -v horizon-ctl || true)}
 GAME=${GAME:-}
 CONTROL_GAME=${CONTROL_GAME:-}
@@ -229,7 +360,7 @@ echo "readout: $line"
 has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction 0
 
 if [ "$SELFTEST" = 1 ]; then
-    say "SELFTEST=1: a chamber with no energy must have produced loot (it has not)"
+    say "SELFTEST=1: a chamber with no energy must have produced loot (it has not) (selftest, must fail)"
     has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction 1
 fi
 
@@ -1565,6 +1696,1866 @@ has "$((X+2))" "$Y" "$Z" minecraft:bone 24
 has "$((X+2))" "$Y" "$Z" minecraft:iron_ingot 8
 has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
 
+say "a mooshroom model runs the same loop four times (gap 3 subset, 0.2.18)"
+# The chamber is in inference with no input (the glow_squid run consumed its
+# matrix), so no energy drains while the model is swapped and input added.
+line=$(readout "$X" "$Y" "$Z")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:mooshroom"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "mooshroom model set: $line"
+grep -q "model hostilenetworks:mooshroom" <<<"$line" || fail "the mooshroom model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the mooshroom readout data is not 1254: $line"
+# The 4x4 outputs hold fifteen stacks (one free slot) after the glow_squid row,
+# and the mooshroom's four rows need four: the cow's beef x32 and leather x24
+# (which the new rows would merge into) and the zombie's iron ingot x8 move to
+# the player inventory first, where they are read back unchanged. The inventory
+# is cleared first so those three stacks land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it).
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+chat "hostilenetworks take $((X+2)) $Y $Z 10"
+ctl wait 4
+chat "hostilenetworks take $((X+2)) $Y $Z 11"
+ctl wait 4
+chat "hostilenetworks take $((X+2)) $Y $Z 1"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:beef"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken beef stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:leather"] // 0' <<<"$inv")" = 24 ] \
+    || fail "the taken leather stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:iron_ingot"] // 0' <<<"$inv")" = 8 ] \
+    || fail "the taken iron ingot stack changed: $(jq -c '.counts' <<<"$inv")"
+has "$((X+2))" "$Y" "$Z" minecraft:beef 0
+has "$((X+2))" "$Y" "$Z" minecraft:leather 0
+has "$((X+2))" "$Y" "$Z" minecraft:iron_ingot 0
+for row in 0 1 2 3; do
+    line=$(readout "$X" "$Y" "$Z")
+    energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the mooshroom run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the mooshroom run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 64 ))" ] \
+        || fail "the mooshroom run $row spent the wrong energy: before $energy_before, after $energy_after"
+    # Slot 2 still holds every prior run's base drop (20 after glow_squid), so
+    # one more per run proves this run completed too.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( 21 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putmoo$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the mooshroom prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating mooshroom row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:beef 32
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:brown_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:glow_ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:breeze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:string 32
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "a snow_golem model runs the same loop (gap 3 subset, 0.2.19)"
+# The chamber is in inference with no input (the mooshroom runs consumed their
+# matrices), so no energy drains while the model is swapped and input added.
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:snow_golem"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "snow_golem model set: $line"
+grep -q "model hostilenetworks:snow_golem" <<<"$line" || fail "the snow_golem model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the snow_golem readout data is not 1254: $line"
+ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "after the snow_golem run: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the snow_golem run did not finish: $line"
+energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_after" = "$(( energy_before - 239 * 64 ))" ] \
+    || fail "the snow_golem run spent the wrong energy: before $energy_before, after $energy_after"
+# Slot 2 still holds every prior run's base drop (24 after the mooshroom runs),
+# so a twenty-fifth proves this run completed too.
+has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction 25
+has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+# The fabricator's 4x4 outputs are full after the mooshroom rows, and the
+# snowball row needs two slots (32 snowballs at the item's max stack of 16),
+# so free two: glow_ink_sac x32 and brown_mushroom x16 move to the player
+# inventory.
+chat "hostilenetworks take $((X+2)) $Y $Z 15"
+ctl wait 4
+chat "hostilenetworks take $((X+2)) $Y $Z 16"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:glow_ink_sac"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken glow_ink_sac stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:brown_mushroom"] // 0' <<<"$inv")" = 16 ] \
+    || fail "the taken brown_mushroom stack changed: $(jq -c '.counts' <<<"$inv")"
+has "$((X+2))" "$Y" "$Z" minecraft:glow_ink_sac 0
+has "$((X+2))" "$Y" "$Z" minecraft:brown_mushroom 0
+# Carry the snow_golem prediction with the held-stack discipline the earlier
+# phases proved (select explicitly, Put message).
+chat "hostilenetworks take $X $Y $Z 3"
+ctl wait 4
+ctl select hostilenetworks:prediction >/dev/null || true
+ctl wait 4
+chat "hostilenetworks put $((X+2)) $Y $Z 0"
+ctl wait 4
+put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+echo "putsnow: $put_line"
+grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+    || fail "the held stack put was not the snow_golem prediction: $put_line"
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+chat "hostilenetworks fab $((X+2)) $Y $Z 0"
+ctl wait 4
+ctl wait 80
+fab_line=$(readout "$((X+2))" "$Y" "$Z")
+echo "after fabricating snow_golem row 0: $fab_line"
+has "$((X+2))" "$Y" "$Z" minecraft:snowball 32
+# The row's 32 exceeds the snowball's max stack of 16, so the drop must have
+# split across two slots instead of one invalid stack.
+snow_max=$(slots "$((X+2))" "$Y" "$Z" | jq -r '[.[] | select(.item == "minecraft:snowball") | .count] | max // 0')
+[ "$snow_max" = 16 ] || fail "the snowball did not split at the item's max stack: $snow_max"
+has "$((X+2))" "$Y" "$Z" minecraft:beef 32
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:string 32
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" minecraft:breeze_rod 16
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "an iron_golem model runs the same loop twice (gap 3 subset, 0.2.20)"
+# The chamber is in inference with no input (the snow_golem run consumed its
+# matrix), so no energy drains while the model is swapped and input added.
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:iron_golem"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "iron_golem model set: $line"
+grep -q "model hostilenetworks:iron_golem" <<<"$line" || fail "the iron_golem model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the iron_golem readout data is not 1254: $line"
+# The 4x4 outputs are full again after the snow_golem split, and the
+# iron_golem's two rows need two slots: the two snowball stacks move to the
+# player inventory first. The inventory is cleared first so they land in the
+# hotbar and the later `select hostilenetworks:prediction` can still reach the
+# prediction (a full hotbar sends it to the main inventory, where select
+# refuses it) - the mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+snow_slots=$(ctl container "$((X+2))" "$Y" "$Z" \
+    | jq -r '.slots | to_entries[] | select(.value.item == "minecraft:snowball") | .key')
+[ "$(wc -w <<<"$snow_slots")" -eq 2 ] \
+    || fail "expected two snowball stacks in the fabricator, got slots: $snow_slots"
+for slot in $snow_slots; do
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:snowball"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken snowball stacks changed: $(jq -c '.counts' <<<"$inv")"
+has "$((X+2))" "$Y" "$Z" minecraft:snowball 0
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the iron_golem run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the iron_golem run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 1024 ))" ] \
+        || fail "the iron_golem run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # Slot 2 still holds every prior run's base drop (25 after snow_golem), so
+    # one more per run proves this run completed too.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( 26 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putiron$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the iron_golem prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating iron_golem row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:iron_ingot 32
+has "$((X+2))" "$Y" "$Z" minecraft:poppy 24
+# Every earlier output still held is unchanged (the snowball stacks are the
+# ones parked in the inventory above).
+has "$((X+2))" "$Y" "$Z" minecraft:beef 32
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:string 32
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "an evoker model runs the same loop twice (gap 3 subset, 0.2.21)"
+# The chamber is in inference with no input (the iron_golem runs consumed their
+# matrices), so no energy drains while the model is swapped and input added.
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:evoker"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "evoker model set: $line"
+grep -q "model hostilenetworks:evoker" <<<"$line" || fail "the evoker model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the evoker readout data is not 1254: $line"
+# The 4x4 outputs are full again after the iron_golem rows, and the evoker's two
+# rows need three slots (two totems at the item's max stack of 1, one emerald
+# stack): free three. The inventory is cleared first so they land in the hotbar
+# and the later `select hostilenetworks:prediction` can still reach the
+# prediction (a full hotbar sends it to the main inventory, where select
+# refuses it) - the mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+for item in minecraft:iron_ingot minecraft:poppy minecraft:breeze_rod; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:iron_ingot"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken iron_ingot stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:poppy"] // 0' <<<"$inv")" = 24 ] \
+    || fail "the taken poppy stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:breeze_rod"] // 0' <<<"$inv")" = 16 ] \
+    || fail "the taken breeze_rod stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the evoker run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the evoker run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 1024 ))" ] \
+        || fail "the evoker run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # Slot 2 still holds every prior run's base drop (27 after iron_golem), so
+    # one more per run proves this run completed too.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( 28 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putevoker$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the evoker prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating evoker row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:totem_of_undying 2
+has "$((X+2))" "$Y" "$Z" minecraft:emerald 16
+# Every earlier output still held is unchanged (the iron_ingot, poppy and
+# breeze_rod stacks are the ones parked in the inventory above).
+has "$((X+2))" "$Y" "$Z" minecraft:beef 32
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:string 32
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "a vindicator model runs the same loop twice (gap 3 subset, 0.2.22)"
+# The chamber is in inference with no input (the evoker runs consumed their
+# matrices), so no energy drains while the model is swapped and input added.
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:vindicator"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "vindicator model set: $line"
+grep -q "model hostilenetworks:vindicator" <<<"$line" || fail "the vindicator model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the vindicator readout data is not 1254: $line"
+# The 4x4 outputs are full again after the evoker rows, and the vindicator's
+# two rows need two slots (emerald x8, iron_axe x1): free two. The inventory is
+# cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+for item in minecraft:totem_of_undying minecraft:emerald; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:totem_of_undying"] // 0' <<<"$inv")" = 1 ] \
+    || fail "the taken totem stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:emerald"] // 0' <<<"$inv")" = 16 ] \
+    || fail "the taken emerald stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the vindicator run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the vindicator run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 512 ))" ] \
+        || fail "the vindicator run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # Slot 2 still holds every prior run's base drop (29 after evoker), so one
+    # more per run proves this run completed too.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( 30 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putvindicator$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the vindicator prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating vindicator row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:emerald 8
+has "$((X+2))" "$Y" "$Z" minecraft:iron_axe 1
+# Every earlier output still held is unchanged (the totem and emerald stacks
+# are the ones parked in the inventory above).
+has "$((X+2))" "$Y" "$Z" minecraft:beef 32
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:string 32
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "a polar_bear model runs the same loop twice (gap 3 subset, 0.2.23)"
+# The chamber is in inference with no input (the vindicator runs consumed their
+# matrices), so no energy drains while the model is swapped and input added.
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:polar_bear"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "polar_bear model set: $line"
+grep -q "model hostilenetworks:polar_bear" <<<"$line" || fail "the polar_bear model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the polar_bear readout data is not 1254: $line"
+# The 4x4 outputs are full again after the vindicator rows, and the polar_bear's
+# two rows need two slots (cod x32, salmon x8): free two. The inventory is
+# cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+for item in minecraft:emerald minecraft:iron_axe; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:emerald"] // 0' <<<"$inv")" = 8 ] \
+    || fail "the taken emerald stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:iron_axe"] // 0' <<<"$inv")" = 1 ] \
+    || fail "the taken iron_axe stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the polar_bear run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the polar_bear run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 64 ))" ] \
+        || fail "the polar_bear run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # Slot 2 still holds every prior run's base drop (31 after vindicator), so one
+    # more per run proves this run completed too.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( 32 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putpolar$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the polar_bear prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating polar_bear row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:cod 32
+has "$((X+2))" "$Y" "$Z" minecraft:salmon 8
+# Every earlier output still held is unchanged (the emerald and iron_axe stacks
+# are the ones parked in the inventory above).
+has "$((X+2))" "$Y" "$Z" minecraft:beef 32
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:string 32
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "a guardian model runs the same loop twice (gap 3 subset, 0.2.24)"
+# The polar_bear phase left the chamber below the guardian's 61,184 FE per run
+# (57,250), so the first inserted matrix started a cycle that ran dry mid-way
+# (runtime 17, fail energy_mid_cycle). Charge it, let that cycle finish and take
+# its prediction, so the two asserted runs below start from a clean slot 3 and
+# an exactly known energy.
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "guardian start after the drained cycle: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the mid-cycle run did not finish after the charge: $line"
+chat "hostilenetworks take $X $Y $Z 3"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:guardian"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "guardian model set: $line"
+grep -q "model hostilenetworks:guardian" <<<"$line" || fail "the guardian model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the guardian readout data is not 1254: $line"
+# The 4x4 outputs are full again after the polar_bear rows, and the guardian's
+# two rows need two slots (cod x24, prismarine_crystals x16): free two. The
+# polar_bear cod x32 stack is taken first because guardian row 0 is cod and
+# would otherwise merge into it; salmon x8 frees the second slot. The inventory
+# is cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+for item in minecraft:cod minecraft:salmon; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:cod"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken cod stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:salmon"] // 0' <<<"$inv")" = 8 ] \
+    || fail "the taken salmon stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the guardian run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the guardian run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 256 ))" ] \
+        || fail "the guardian run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # Slot 2 still holds every prior run's base drop (33: the drained cycle
+    # above had already banked its base drop when it started), so one more per
+    # run proves this run completed too.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( 34 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putguardian$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the guardian prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating guardian row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:cod 24
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 16
+# Every earlier output still held is unchanged (the polar_bear cod and salmon
+# stacks are the ones parked in the inventory above).
+has "$((X+2))" "$Y" "$Z" minecraft:beef 32
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:string 32
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" minecraft:totem_of_undying 1
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "an elder_guardian model runs the same loop twice (gap 3 subset, 0.2.25)"
+# Charge-and-drain start: the previous phase can leave the chamber mid-cycle or
+# under one run's cost (1024 x 239 = 244,736 FE); charge it, let any in-flight
+# cycle finish and take its prediction, so the seven asserted runs below start
+# from a clean slot 3 and an exactly known energy.
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "elder_guardian start after the drained cycle: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the mid-cycle run did not finish after the charge: $line"
+if [ "$(count_at "$X" "$Y" "$Z" hostilenetworks:prediction)" != 0 ]; then
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+fi
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:overworld_prediction)
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:elder_guardian"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "elder_guardian model set: $line"
+grep -q "model hostilenetworks:elder_guardian" <<<"$line" || fail "the elder_guardian model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the elder_guardian readout data is not 1254: $line"
+# The 4x4 outputs are full after the guardian rows, and the elder guardian's
+# seven rows need seven free slots. cod and prismarine_crystals are taken first
+# because rows 0 and 4 would merge into the guardian stacks; five more stacks
+# free the rest. The inventory is cleared first so the parked stacks land in
+# the hotbar and the later `select hostilenetworks:prediction` can still reach
+# the prediction (a full hotbar sends it to the main inventory, where select
+# refuses it).
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+for item in minecraft:cod minecraft:prismarine_crystals minecraft:beef minecraft:bone \
+             minecraft:gunpowder minecraft:string minecraft:rotten_flesh; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:cod"] // 0' <<<"$inv")" = 24 ] \
+    || fail "the taken guardian cod stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:prismarine_crystals"] // 0' <<<"$inv")" = 16 ] \
+    || fail "the taken guardian prismarine_crystals stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1 2 3 4 5 6; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the elder_guardian run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the elder_guardian run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 1024 ))" ] \
+        || fail "the elder_guardian run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # One more base drop per run proves this run completed too; the count is
+    # relative because the drained cycle may have banked one more at its start.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( base_before + 1 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putelder$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the elder_guardian prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating elder_guardian row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:cod 16
+has "$((X+2))" "$Y" "$Z" minecraft:salmon 2
+has "$((X+2))" "$Y" "$Z" minecraft:pufferfish 2
+has "$((X+2))" "$Y" "$Z" minecraft:tropical_fish 2
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_shard 24
+has "$((X+2))" "$Y" "$Z" minecraft:wet_sponge 32
+# Every earlier output still held is unchanged; the guardian stacks (cod,
+# prismarine_crystals) are the ones parked in the inventory above.
+has "$((X+2))" "$Y" "$Z" minecraft:copper_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:phantom_membrane 8
+has "$((X+2))" "$Y" "$Z" minecraft:slime_ball 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" minecraft:totem_of_undying 1
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+for pair in minecraft:beef:32 minecraft:bone:24 minecraft:gunpowder:32 \
+            minecraft:string:32 minecraft:rotten_flesh:64; do
+    item=${pair%:*}; want=${pair##*:}
+    got=$(jq -r --arg i "$item" '.counts[$i] // 0' <<<"$inv")
+    [ "$got" = "$want" ] || fail "the parked $item stack changed: want $want, got $got"
+done
+
+say "a rabbit model runs the same loop three times (gap 3 subset, 0.2.26)"
+# Charge-and-drain start: the previous phase can leave the chamber mid-cycle or
+# under one run's cost (64 x 239 = 15,296 FE); charge it, let any in-flight
+# cycle finish and take its prediction, so the three asserted runs below start
+# from a clean slot 3 and an exactly known energy.
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "rabbit start after the drained cycle: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the mid-cycle run did not finish after the charge: $line"
+if [ "$(count_at "$X" "$Y" "$Z" hostilenetworks:prediction)" != 0 ]; then
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+fi
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:overworld_prediction)
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:rabbit"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "rabbit model set: $line"
+grep -q "model hostilenetworks:rabbit" <<<"$line" || fail "the rabbit model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the rabbit readout data is not 1254: $line"
+# The 4x4 outputs are full after the elder_guardian rows, and the rabbit's three
+# rows need three free slots. None of them collides with an existing stack
+# (rabbit_hide, rabbit, rabbit_foot are new ids), so any three stacks may be
+# parked. The inventory is cleared first so they land in the hotbar and the
+# later `select hostilenetworks:prediction` can still reach the prediction (a
+# full hotbar sends it to the main inventory, where select refuses it).
+command_ "clear @s"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq '.counts | length' <<<"$inv")" = 0 ] \
+    || fail "the inventory did not clear: $(jq -c '.counts' <<<"$inv")"
+for item in minecraft:copper_ingot minecraft:phantom_membrane minecraft:slime_ball; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:copper_ingot"] // 0' <<<"$inv")" = 8 ] \
+    || fail "the taken copper_ingot stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:phantom_membrane"] // 0' <<<"$inv")" = 8 ] \
+    || fail "the taken phantom_membrane stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:slime_ball"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken slime_ball stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1 2; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the rabbit run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the rabbit run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 64 ))" ] \
+        || fail "the rabbit run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # One more base drop per run proves this run completed too; the count is
+    # relative because the drained cycle may have banked one more at its start.
+    has "$X" "$Y" "$Z" hostilenetworks:overworld_prediction "$(( base_before + 1 + row ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putrabbit$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the rabbit prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating rabbit row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit_hide 32
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit_foot 8
+# Every earlier output still held is unchanged; copper_ingot, phantom_membrane
+# and slime_ball are the ones parked in the inventory above.
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" minecraft:totem_of_undying 1
+has "$((X+2))" "$Y" "$Z" minecraft:cod 16
+has "$((X+2))" "$Y" "$Z" minecraft:salmon 2
+has "$((X+2))" "$Y" "$Z" minecraft:pufferfish 2
+has "$((X+2))" "$Y" "$Z" minecraft:tropical_fish 2
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_shard 24
+has "$((X+2))" "$Y" "$Z" minecraft:wet_sponge 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+for pair in minecraft:copper_ingot:8 minecraft:phantom_membrane:8 minecraft:slime_ball:32; do
+    item=${pair%:*}; want=${pair##*:}
+    got=$(jq -r --arg i "$item" '.counts[$i] // 0' <<<"$inv")
+    [ "$got" = "$want" ] || fail "the parked $item stack changed: want $want, got $got"
+done
+
+say "a blaze model runs the same loop and banks nether_prediction (gap 7 subset, 0.2.27)"
+# Charge-and-drain start, the rabbit phase's discipline: the previous phase can
+# leave the chamber mid-cycle or under one run's cost (256 x 239 = 61,184 FE).
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "blaze start after the drained cycle: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the mid-cycle run did not finish after the charge: $line"
+if [ "$(count_at "$X" "$Y" "$Z" hostilenetworks:prediction)" != 0 ]; then
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+fi
+# The base-drop slot still holds every earlier model's overworld_prediction; a
+# blaze run banks nether_prediction, a different item that cannot merge there,
+# so the stack must move out first (otherwise the output gate would block).
+chat "hostilenetworks take $X $Y $Z 2"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:nether_prediction)
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:blaze"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "blaze model set: $line"
+grep -q "model hostilenetworks:blaze" <<<"$line" || fail "the blaze model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the blaze readout data is not 1254: $line"
+# The 4x4 outputs are full after the rabbit rows; the blaze's one row needs one
+# free slot. The inventory is cleared first so the parked stack and the later
+# `select hostilenetworks:prediction` behave (the mooshroom phase's trap).
+command_ "clear @s"
+ctl wait 4
+slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+    | jq -r '.slots | to_entries[] | select(.value.item == "minecraft:cod") | .key' | head -1)
+[ -n "$slot" ] || fail "no minecraft:cod stack in the fabricator to free"
+chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+ctl wait 4
+ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "after the blaze run: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the blaze run did not finish: $line"
+energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_after" = "$(( energy_before - 239 * 256 ))" ] \
+    || fail "the blaze run spent the wrong energy: before $energy_before, after $energy_after"
+has "$X" "$Y" "$Z" hostilenetworks:nether_prediction "$(( base_before + 1 ))"
+has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+chat "hostilenetworks take $X $Y $Z 3"
+ctl wait 4
+ctl select hostilenetworks:prediction >/dev/null || true
+ctl wait 4
+chat "hostilenetworks put $((X+2)) $Y $Z 0"
+ctl wait 4
+put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+echo "putblaze: $put_line"
+grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+    || fail "the held stack put was not the blaze prediction: $put_line"
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+chat "hostilenetworks fab $((X+2)) $Y $Z 0"
+ctl wait 4
+ctl wait 80
+fab_line=$(readout "$((X+2))" "$Y" "$Z")
+echo "after fabricating blaze row 0: $fab_line"
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+
+say "a magma_cube model runs the same loop and banks a second nether_prediction (gap 3 subset, 0.2.28)"
+# Charge-and-drain start, the blaze phase's discipline: the previous phase can
+# leave the chamber mid-cycle or under one run's cost (256 x 239 = 61,184 FE).
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "magma_cube start after the drained cycle: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the mid-cycle run did not finish after the charge: $line"
+if [ "$(count_at "$X" "$Y" "$Z" hostilenetworks:prediction)" != 0 ]; then
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+fi
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:nether_prediction)
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:magma_cube"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "magma_cube model set: $line"
+grep -q "model hostilenetworks:magma_cube" <<<"$line" || fail "the magma_cube model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the magma_cube readout data is not 1254: $line"
+# The 4x4 outputs are full after the blaze row; the magma_cube's one row needs
+# one free slot. The inventory is cleared first so the parked stack and the
+# later `select hostilenetworks:prediction` behave (the mooshroom phase's trap).
+command_ "clear @s"
+ctl wait 4
+slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+    | jq -r '.slots | to_entries[] | select(.value.item == "minecraft:rabbit_foot") | .key' | head -1)
+[ -n "$slot" ] || fail "no minecraft:rabbit_foot stack in the fabricator to free"
+chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+ctl wait 4
+ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+ctl wait 280
+line=$(readout "$X" "$Y" "$Z")
+echo "after the magma_cube run: $line"
+[ "$(field "$line" runtime)" = "0" ] || fail "the magma_cube run did not finish: $line"
+energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_after" = "$(( energy_before - 239 * 256 ))" ] \
+    || fail "the magma_cube run spent the wrong energy: before $energy_before, after $energy_after"
+has "$X" "$Y" "$Z" hostilenetworks:nether_prediction "$(( base_before + 1 ))"
+has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+chat "hostilenetworks take $X $Y $Z 3"
+ctl wait 4
+ctl select hostilenetworks:prediction >/dev/null || true
+ctl wait 4
+chat "hostilenetworks put $((X+2)) $Y $Z 0"
+ctl wait 4
+put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+echo "putmagma: $put_line"
+grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+    || fail "the held stack put was not the magma_cube prediction: $put_line"
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+chat "hostilenetworks fab $((X+2)) $Y $Z 0"
+ctl wait 4
+ctl wait 80
+fab_line=$(readout "$((X+2))" "$Y" "$Z")
+echo "after fabricating magma_cube row 0: $fab_line"
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+# The blaze and every earlier output still held is unchanged; the rabbit_foot
+# stack freed above is the one exception and sits in the inventory instead.
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:wet_sponge 32
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_shard 24
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:tropical_fish 2
+has "$((X+2))" "$Y" "$Z" minecraft:pufferfish 2
+has "$((X+2))" "$Y" "$Z" minecraft:salmon 2
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit_hide 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:red_mushroom 16
+has "$((X+2))" "$Y" "$Z" minecraft:leather 24
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:rabbit_foot"] // 0' <<<"$inv")
+[ "$got" = 8 ] || fail "the freed rabbit_foot stack is not in the inventory: want 8, got $got"
+
+say "a ghast model runs the same loop twice (gap 3 subset, 0.2.29)"
+# The chamber has no input left after the magma_cube run, so no energy drains
+# while the model is swapped and the input added.
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:nether_prediction)
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:ghast"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "ghast model set: $line"
+grep -q "model hostilenetworks:ghast" <<<"$line" || fail "the ghast model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the ghast readout data is not 1254: $line"
+# The 4x4 outputs are full after the magma_cube row, and the ghast's two rows
+# need two slots (ghast_tear x16, gunpowder x32): free two. The inventory is
+# cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:red_mushroom minecraft:leather; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:red_mushroom"] // 0' <<<"$inv")" = 16 ] \
+    || fail "the taken red_mushroom stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:leather"] // 0' <<<"$inv")" = 24 ] \
+    || fail "the taken leather stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the ghast run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the ghast run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 256 ))" ] \
+        || fail "the ghast run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot holds the earlier runs' nether_prediction (2 after
+    # magma_cube), so one more per run proves this run completed too.
+    has "$X" "$Y" "$Z" hostilenetworks:nether_prediction "$(( base_before + row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putghast$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the ghast prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating ghast row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+# Every earlier output still held is unchanged; the red_mushroom and leather
+# stacks freed above are the exception and sit in the inventory instead.
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:wet_sponge 32
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_shard 24
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:red_mushroom"] // 0' <<<"$inv")
+[ "$got" = 16 ] || fail "the parked red_mushroom stack is not in the inventory: want 16, got $got"
+got=$(jq -r '.counts["minecraft:leather"] // 0' <<<"$inv")
+[ "$got" = 24 ] || fail "the parked leather stack is not in the inventory: want 24, got $got"
+
+say "a shulker model runs the same loop twice (gap 3 subset, 0.2.30)"
+# The chamber's base-drop slot still holds the ghast runs' nether_prediction;
+# a run banks end_prediction, a different item that cannot merge there, so
+# empty the slot first.
+chat "hostilenetworks take $X $Y $Z 2"
+ctl wait 4
+has "$X" "$Y" "$Z" hostilenetworks:nether_prediction 0
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:shulker"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "shulker model set: $line"
+grep -q "model hostilenetworks:shulker" <<<"$line" || fail "the shulker model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the shulker readout data is not 1254: $line"
+# The 4x4 outputs are full after the ghast rows, and the shulker's two rows
+# need two slots (shulker_shell x8, end_rod x4): free two. The inventory is
+# cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:wet_sponge minecraft:prismarine_shard; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:wet_sponge"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken wet_sponge stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:prismarine_shard"] // 0' <<<"$inv")" = 24 ] \
+    || fail "the taken prismarine_shard stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the shulker run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the shulker run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 512 ))" ] \
+        || fail "the shulker run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot was emptied above, so the runs' end_prediction is
+    # all that is counted there.
+    has "$X" "$Y" "$Z" hostilenetworks:end_prediction "$(( row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putshulker$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the shulker prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating shulker row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:end_rod 4
+# Every earlier output still held is unchanged; the wet_sponge and
+# prismarine_shard stacks freed above are the exception and sit in the
+# inventory instead.
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:wet_sponge"] // 0' <<<"$inv")
+[ "$got" = 32 ] || fail "the parked wet_sponge stack is not in the inventory: want 32, got $got"
+got=$(jq -r '.counts["minecraft:prismarine_shard"] // 0' <<<"$inv")
+[ "$got" = 24 ] || fail "the parked prismarine_shard stack is not in the inventory: want 24, got $got"
+
+say "a wither_skeleton model runs the same loop three times (gap 3 subset, 0.2.31)"
+# The base-drop slot still holds the shulker runs' end_prediction; a wither
+# run banks nether_prediction, a different item that cannot merge there, so
+# empty the slot first.
+chat "hostilenetworks take $X $Y $Z 2"
+ctl wait 4
+has "$X" "$Y" "$Z" hostilenetworks:end_prediction 0
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:nether_prediction)
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:wither_skeleton"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "wither_skeleton model set: $line"
+grep -q "model hostilenetworks:wither_skeleton" <<<"$line" || fail "the wither_skeleton model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the wither_skeleton readout data is not 1254: $line"
+# The 4x4 outputs are full after the shulker rows, and the wither's three rows
+# need three slots (bone x24, coal x32, wither_skeleton_skull x3): free three.
+# None of them collides with an existing stack, so any three may be parked. The
+# inventory is cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:salmon minecraft:pufferfish minecraft:tropical_fish; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:salmon"] // 0' <<<"$inv")" = 2 ] \
+    || fail "the taken salmon stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:pufferfish"] // 0' <<<"$inv")" = 2 ] \
+    || fail "the taken pufferfish stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:tropical_fish"] // 0' <<<"$inv")" = 2 ] \
+    || fail "the taken tropical_fish stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1 2; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the wither_skeleton run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the wither_skeleton run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 768 ))" ] \
+        || fail "the wither_skeleton run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot was emptied above, so the runs' nether_prediction is
+    # all that is counted there.
+    has "$X" "$Y" "$Z" hostilenetworks:nether_prediction "$(( base_before + row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putwither$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the wither_skeleton prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating wither_skeleton row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:coal 32
+has "$((X+2))" "$Y" "$Z" minecraft:wither_skeleton_skull 3
+# Every earlier output still held is unchanged; the salmon, pufferfish and
+# tropical_fish stacks freed above are the exception and sit in the inventory.
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:end_rod 4
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit_hide 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" minecraft:totem_of_undying 1
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:salmon"] // 0' <<<"$inv")
+[ "$got" = 2 ] || fail "the parked salmon stack is not in the inventory: want 2, got $got"
+got=$(jq -r '.counts["minecraft:pufferfish"] // 0' <<<"$inv")
+[ "$got" = 2 ] || fail "the parked pufferfish stack is not in the inventory: want 2, got $got"
+got=$(jq -r '.counts["minecraft:tropical_fish"] // 0' <<<"$inv")
+[ "$got" = 2 ] || fail "the parked tropical_fish stack is not in the inventory: want 2, got $got"
+
+say "a wither model runs the same loop twice (gap 3 subset, 0.2.32)"
+# The base-drop slot still holds the wither_skeleton runs' nether_prediction; a
+# wither run banks end_prediction, a different item that cannot merge there, so
+# empty the slot first.
+chat "hostilenetworks take $X $Y $Z 2"
+ctl wait 4
+has "$X" "$Y" "$Z" hostilenetworks:nether_prediction 0
+# Two runs at 2560 FE/t need more than the chamber holds after the earlier
+# models, so charge it back to its 2,000,000 cap.
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_before" = "2000000" ] || fail "the chamber is not at its cap: $line"
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:end_prediction)
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:wither"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "wither model set: $line"
+grep -q "model hostilenetworks:wither" <<<"$line" || fail "the wither model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the wither readout data is not 1254: $line"
+# The 4x4 outputs are full after the wither_skeleton rows and the wither's one
+# row needs one slot: free one (the evoker's totem). The inventory is cleared
+# first so the taken stack lands in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it).
+command_ "clear @s"
+ctl wait 4
+slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+    | jq -r --arg i minecraft:totem_of_undying '.slots | to_entries[] | select(.value.item == $i) | .key')
+[ -n "$slot" ] || fail "no totem_of_undying stack in the fabricator to free"
+chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+ctl wait 4
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:totem_of_undying"] // 0' <<<"$inv")" = 1 ] \
+    || fail "the taken totem stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the wither run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the wither run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 2560 ))" ] \
+        || fail "the wither run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot was emptied above, so the runs' end_prediction is all
+    # that is counted there.
+    has "$X" "$Y" "$Z" hostilenetworks:end_prediction "$(( base_before + row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putwither$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the wither prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z 0"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating wither row $row: $fab_line"
+    # Both predictions fabricate the same only row, so the stack grows by one.
+    has "$((X+2))" "$Y" "$Z" minecraft:nether_star "$((row + 1))"
+done
+# Every earlier output still held is unchanged; the totem stack freed above is
+# the exception and sits in the inventory.
+has "$((X+2))" "$Y" "$Z" minecraft:bone 24
+has "$((X+2))" "$Y" "$Z" minecraft:coal 32
+has "$((X+2))" "$Y" "$Z" minecraft:wither_skeleton_skull 3
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:end_rod 4
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit_hide 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:totem_of_undying"] // 0' <<<"$inv")
+[ "$got" = 1 ] || fail "the parked totem stack is not in the inventory: want 1, got $got"
+
+say "an enderman model merges into the base slot and fabricates both rows (gap 3 subset, 0.2.33)"
+# The base-drop slot still holds the wither runs' end_prediction x2 and an
+# enderman run banks the same item, so it merges instead of being emptied: read
+# it first and assert one more per run.
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:end_prediction)
+[ "$base_before" = 2 ] || fail "the base-drop slot does not hold the wither runs' end_prediction x2: $base_before"
+# Two runs at 512 FE/t need more than the chamber holds after the wither, so
+# charge it back to its 2,000,000 cap.
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_before" = "2000000" ] || fail "the chamber is not at its cap: $line"
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:enderman"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "enderman model set: $line"
+grep -q "model hostilenetworks:enderman" <<<"$line" || fail "the enderman model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the enderman readout data is not 1254: $line"
+# The 4x4 outputs are full after the wither row, and the enderman's two rows
+# need two slots (ender_pearl x16, end_crystal x1): free two. The inventory is
+# cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:bone minecraft:coal; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:bone"] // 0' <<<"$inv")" = 24 ] \
+    || fail "the taken bone stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:coal"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken coal stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the enderman run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the enderman run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 512 ))" ] \
+        || fail "the enderman run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot held the earlier runs' end_prediction and this run
+    # banks the same item, so the stack merges: one more per run.
+    has "$X" "$Y" "$Z" hostilenetworks:end_prediction "$(( base_before + row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putenderman$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the enderman prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating enderman row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:ender_pearl 16
+has "$((X+2))" "$Y" "$Z" minecraft:end_crystal 1
+# Every earlier output still held is unchanged; the bone and coal stacks freed
+# above are the exception and sit in the inventory.
+has "$((X+2))" "$Y" "$Z" minecraft:wither_skeleton_skull 3
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:end_rod 4
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit_hide 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:bone"] // 0' <<<"$inv")
+[ "$got" = 24 ] || fail "the parked bone stack is not in the inventory: want 24, got $got"
+got=$(jq -r '.counts["minecraft:coal"] // 0' <<<"$inv")
+[ "$got" = 32 ] || fail "the parked coal stack is not in the inventory: want 32, got $got"
+
+say "an ender_dragon model merges into the base slot and fabricates both rows (gap 3 subset, 0.2.34)"
+# The base-drop slot still holds the enderman runs' end_prediction x4 and an
+# ender_dragon run banks the same item, so it merges instead of being emptied:
+# read it first and assert one more per run.
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:end_prediction)
+[ "$base_before" = 4 ] || fail "the base-drop slot does not hold the enderman runs' end_prediction x4: $base_before"
+# Two runs at 4096 FE/t need 1,957,888 FE, more than the chamber holds after
+# the enderman, so charge it back to its 2,000,000 cap (which still holds
+# exactly two runs).
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_before" = "2000000" ] || fail "the chamber is not at its cap: $line"
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:ender_dragon"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "ender_dragon model set: $line"
+grep -q "model hostilenetworks:ender_dragon" <<<"$line" || fail "the ender_dragon model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the ender_dragon readout data is not 1254: $line"
+# The 4x4 outputs are full after the enderman rows, and the ender_dragon's two
+# rows need two slots (dragon_breath x16, dragon_egg x1): free two. The inventory
+# is cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:ender_pearl minecraft:end_crystal; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:ender_pearl"] // 0' <<<"$inv")" = 16 ] \
+    || fail "the taken ender_pearl stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:end_crystal"] // 0' <<<"$inv")" = 1 ] \
+    || fail "the taken end_crystal stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the ender_dragon run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the ender_dragon run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 4096 ))" ] \
+        || fail "the ender_dragon run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot held the earlier runs' end_prediction and this run
+    # banks the same item, so the stack merges: one more per run.
+    has "$X" "$Y" "$Z" hostilenetworks:end_prediction "$(( base_before + row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putenderdragon$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the ender_dragon prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating ender_dragon row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_breath 16
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_egg 1
+# Every earlier output still held is unchanged; the ender_pearl and end_crystal
+# stacks freed above are the exception and sit in the inventory.
+has "$((X+2))" "$Y" "$Z" minecraft:wither_skeleton_skull 3
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:nether_star 2
+has "$((X+2))" "$Y" "$Z" minecraft:end_rod 4
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit_hide 32
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:ender_pearl"] // 0' <<<"$inv")
+[ "$got" = 16 ] || fail "the parked ender_pearl stack is not in the inventory: want 16, got $got"
+got=$(jq -r '.counts["minecraft:end_crystal"] // 0' <<<"$inv")
+[ "$got" = 1 ] || fail "the parked end_crystal stack is not in the inventory: want 1, got $got"
+
+say "a warden model merges into the base slot and fabricates both rows (gap 3 subset, 0.2.35)"
+# The base-drop slot still holds the ender_dragon runs' end_prediction x6 and a
+# warden run banks the same item, so it merges instead of being emptied: read it
+# first and assert one more per run.
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:end_prediction)
+[ "$base_before" = 6 ] || fail "the base-drop slot does not hold the ender_dragon runs' end_prediction x6: $base_before"
+# Two runs at 2560 FE/t need 1,223,680 FE, more than the chamber holds after the
+# ender_dragon, so charge it back to its 2,000,000 cap (which holds three runs).
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_before" = "2000000" ] || fail "the chamber is not at its cap: $line"
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:warden"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "warden model set: $line"
+grep -q "model hostilenetworks:warden" <<<"$line" || fail "the warden model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the warden readout data is not 1254: $line"
+# The 4x4 outputs are full after the ender_dragon rows, and the warden's two
+# rows need two slots (echo_shard x2, sculk_catalyst x4): free two. The inventory
+# is cleared first so they land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:porkchop minecraft:rabbit_hide; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:porkchop"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken porkchop stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:rabbit_hide"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken rabbit_hide stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the warden run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the warden run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 2560 ))" ] \
+        || fail "the warden run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot held the earlier runs' end_prediction and this run
+    # banks the same item, so the stack merges: one more per run.
+    has "$X" "$Y" "$Z" hostilenetworks:end_prediction "$(( base_before + row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putwarden$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the warden prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating warden row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:echo_shard 2
+has "$((X+2))" "$Y" "$Z" minecraft:sculk_catalyst 4
+# Every earlier output still held is unchanged; the porkchop and rabbit_hide
+# stacks freed above are the exception and sit in the inventory.
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_breath 16
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_egg 1
+has "$((X+2))" "$Y" "$Z" minecraft:nether_star 2
+has "$((X+2))" "$Y" "$Z" minecraft:wither_skeleton_skull 3
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:blaze_rod 16
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ink_sac 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:porkchop"] // 0' <<<"$inv")
+[ "$got" = 32 ] || fail "the parked porkchop stack is not in the inventory: want 32, got $got"
+got=$(jq -r '.counts["minecraft:rabbit_hide"] // 0' <<<"$inv")
+[ "$got" = 32 ] || fail "the parked rabbit_hide stack is not in the inventory: want 32, got $got"
+
+say "a zombified_piglin model runs the same loop twice (gap 3 subset, 0.2.36)"
+# The chamber's base-drop slot still holds the warden runs' end_prediction x8;
+# a run banks nether_prediction, a different item that cannot merge there, so
+# empty the slot first.
+chat "hostilenetworks take $X $Y $Z 2"
+ctl wait 4
+has "$X" "$Y" "$Z" hostilenetworks:end_prediction 0
+# Two runs at 256 FE/t need 122,368 FE; charge the chamber back to its
+# 2,000,000 cap first.
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_before" = "2000000" ] || fail "the chamber is not at its cap: $line"
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:zombified_piglin"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "zombified_piglin model set: $line"
+grep -q "model hostilenetworks:zombified_piglin" <<<"$line" || fail "the zombified_piglin model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the zombified_piglin readout data is not 1254: $line"
+# The 4x4 outputs are full after the warden rows, and the zombified_piglin's
+# two rows need two slots (rotten_flesh x64, gold_ingot x8): free two, neither
+# of which collides with the new rows. The inventory is cleared first so the
+# taken stacks land in the hotbar and the later
+# `select hostilenetworks:prediction` can still reach the prediction (a full
+# hotbar sends it to the main inventory, where select refuses it) - the
+# mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:blaze_rod minecraft:ink_sac; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:blaze_rod"] // 0' <<<"$inv")" = 16 ] \
+    || fail "the taken blaze_rod stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:ink_sac"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken ink_sac stack changed: $(jq -c '.counts' <<<"$inv")"
+# The fabricator holds 14,400 FE after the warden rows - less than one
+# fabrication (60 ticks x 256 = 15,360) - so charge it to its 1,000,000 cap.
+chat "hostilenetworks energy $((X+2)) $Y $Z 1000000"
+ctl wait 4
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the zombified_piglin run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the zombified_piglin run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 256 ))" ] \
+        || fail "the zombified_piglin run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    # The base-drop slot was emptied above, so the runs' nether_prediction is
+    # all that is counted there.
+    has "$X" "$Y" "$Z" hostilenetworks:nether_prediction "$(( row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    # Carry the prediction with the held-stack discipline the earlier phases
+    # proved (select explicitly, Put message).
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "putzombified$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the zombified_piglin prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating zombified_piglin row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:gold_ingot 8
+# Every earlier output still held is unchanged; the blaze_rod and ink_sac
+# stacks parked above are the exception and sit in the inventory.
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_breath 16
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_egg 1
+has "$((X+2))" "$Y" "$Z" minecraft:nether_star 2
+has "$((X+2))" "$Y" "$Z" minecraft:wither_skeleton_skull 3
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:magma_cream 32
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:slime_block 3
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:echo_shard 2
+has "$((X+2))" "$Y" "$Z" minecraft:sculk_catalyst 4
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:blaze_rod"] // 0' <<<"$inv")
+[ "$got" = 16 ] || fail "the parked blaze_rod stack is not in the inventory: want 16, got $got"
+got=$(jq -r '.counts["minecraft:ink_sac"] // 0' <<<"$inv")
+[ "$got" = 32 ] || fail "the parked ink_sac stack is not in the inventory: want 32, got $got"
+
+say "a hoglin model runs the same loop twice (gap 3 subset, 0.2.37)"
+# The base-drop slot holds the zombified_piglin runs' nether_prediction x2 and a
+# hoglin run banks the same item, so it merges instead of being emptied: read it
+# first and assert one more per run.
+chat "hostilenetworks energy $X $Y $Z 2000000"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+energy_before=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+[ "$energy_before" = "2000000" ] || fail "the chamber is not at its cap: $line"
+base_before=$(count_at "$X" "$Y" "$Z" hostilenetworks:nether_prediction)
+[ "$base_before" = 2 ] \
+    || fail "the base-drop slot is not the zombified_piglin runs' nether_prediction x2: $base_before"
+chat "hostilenetworks modelset $X $Y $Z 0 1254 hostilenetworks:hoglin"
+ctl wait 4
+line=$(readout "$X" "$Y" "$Z")
+echo "hoglin model set: $line"
+grep -q "model hostilenetworks:hoglin" <<<"$line" || fail "the hoglin model did not land: $line"
+grep -q "tier self_aware" <<<"$line" || fail "1254 data should be self aware: $line"
+grep -q "data 1254" <<<"$line" || fail "the hoglin readout data is not 1254: $line"
+# The 4x4 outputs are full after the zombified_piglin rows, and the hoglin's
+# two rows need two slots (porkchop x32, leather x16): free two old stacks that
+# collide with neither. The inventory is cleared first so the taken stacks land
+# in the hotbar and the later `select hostilenetworks:prediction` can still
+# reach the prediction (a full hotbar sends it to the main inventory, where
+# select refuses it) - the mooshroom phase's measured trap.
+command_ "clear @s"
+ctl wait 4
+for item in minecraft:magma_cream minecraft:slime_block; do
+    slot=$(ctl container "$((X+2))" "$Y" "$Z" \
+        | jq -r --arg i "$item" '.slots | to_entries[] | select(.value.item == $i) | .key')
+    [ -n "$slot" ] || fail "no $item stack in the fabricator to free"
+    chat "hostilenetworks take $((X+2)) $Y $Z $slot"
+    ctl wait 4
+done
+inv=$(ctl inventory)
+[ "$(jq -r '.counts["minecraft:magma_cream"] // 0' <<<"$inv")" = 32 ] \
+    || fail "the taken magma_cream stack changed: $(jq -c '.counts' <<<"$inv")"
+[ "$(jq -r '.counts["minecraft:slime_block"] // 0' <<<"$inv")" = 3 ] \
+    || fail "the taken slime_block stack changed: $(jq -c '.counts' <<<"$inv")"
+for row in 0 1; do
+    ctl container "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 1 >/dev/null
+    ctl wait 280
+    line=$(readout "$X" "$Y" "$Z")
+    echo "after the hoglin run $row: $line"
+    [ "$(field "$line" runtime)" = "0" ] || fail "the hoglin run $row did not finish: $line"
+    energy_after=$(sed -n 's/.*Chamber: \([0-9]*\) FE.*/\1/p' <<<"$line")
+    [ "$energy_after" = "$(( energy_before - 239 * 256 ))" ] \
+        || fail "the hoglin run $row spent the wrong energy: before $energy_before, after $energy_after"
+    energy_before=$energy_after
+    has "$X" "$Y" "$Z" hostilenetworks:nether_prediction "$(( base_before + row + 1 ))"
+    has "$X" "$Y" "$Z" hostilenetworks:prediction 1
+    has "$X" "$Y" "$Z" hostilenetworks:prediction_matrix 0
+    chat "hostilenetworks take $X $Y $Z 3"
+    ctl wait 4
+    ctl select hostilenetworks:prediction >/dev/null || true
+    ctl wait 4
+    chat "hostilenetworks put $((X+2)) $Y $Z 0"
+    ctl wait 4
+    put_line=$(ctl messages 4 | jq -r '.chat[]' | grep -m1 'Put .* in slot 0' || true)
+    echo "puthoglin$row: $put_line"
+    grep -q 'Put hostilenetworks:prediction' <<<"$put_line" \
+        || fail "the held stack put was not the hoglin prediction $row: $put_line"
+    has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 1
+    chat "hostilenetworks fab $((X+2)) $Y $Z $row"
+    ctl wait 4
+    ctl wait 80
+    fab_line=$(readout "$((X+2))" "$Y" "$Z")
+    echo "after fabricating hoglin row $row: $fab_line"
+done
+has "$((X+2))" "$Y" "$Z" minecraft:porkchop 32
+has "$((X+2))" "$Y" "$Z" minecraft:leather 16
+# Every earlier output still held is unchanged; the magma_cream and slime_block
+# stacks parked above are the exception and sit in the inventory.
+has "$((X+2))" "$Y" "$Z" minecraft:rotten_flesh 64
+has "$((X+2))" "$Y" "$Z" minecraft:gold_ingot 8
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_breath 16
+has "$((X+2))" "$Y" "$Z" minecraft:dragon_egg 1
+has "$((X+2))" "$Y" "$Z" minecraft:wither_skeleton_skull 3
+has "$((X+2))" "$Y" "$Z" minecraft:prismarine_crystals 8
+has "$((X+2))" "$Y" "$Z" minecraft:echo_shard 2
+has "$((X+2))" "$Y" "$Z" minecraft:rabbit 32
+has "$((X+2))" "$Y" "$Z" minecraft:ghast_tear 16
+has "$((X+2))" "$Y" "$Z" minecraft:gunpowder 32
+has "$((X+2))" "$Y" "$Z" minecraft:sculk_catalyst 4
+has "$((X+2))" "$Y" "$Z" minecraft:shulker_shell 8
+has "$((X+2))" "$Y" "$Z" minecraft:nether_star 2
+has "$((X+2))" "$Y" "$Z" minecraft:end_rod 4
+has "$((X+2))" "$Y" "$Z" hostilenetworks:prediction 0
+inv=$(ctl inventory)
+got=$(jq -r '.counts["minecraft:magma_cream"] // 0' <<<"$inv")
+[ "$got" = 32 ] || fail "the parked magma_cream stack is not in the inventory: want 32, got $got"
+got=$(jq -r '.counts["minecraft:slime_block"] // 0' <<<"$inv")
+[ "$got" = 3 ] || fail "the parked slime_block stack is not in the inventory: want 3, got $got"
+
 say "every carried recipe crafts in a real crafting table"
 CTX=$((X-3))
 CTZ=$Z
@@ -1579,6 +3570,7 @@ say "every carried item exists and is readable; an unknown id is refused"
 for item in hostilenetworks:sim_chamber hostilenetworks:loot_fabricator \
             hostilenetworks:data_model hostilenetworks:blank_data_model \
             hostilenetworks:prediction hostilenetworks:overworld_prediction \
+            hostilenetworks:nether_prediction hostilenetworks:end_prediction \
             hostilenetworks:prediction_matrix; do
     ctl give "$item" 1 >/dev/null
     ctl wait 4
@@ -1586,6 +3578,14 @@ for item in hostilenetworks:sim_chamber hostilenetworks:loot_fabricator \
     [ "$got" -ge 1 ] || fail "give $item did not reach the inventory: $(ctl inventory | jq -c '.counts')"
     echo "  $item x1: ok"
 done
+# The generalized predictions are ordinary items (no model component): give two
+# nether_prediction and read back exactly two.
+command_ "clear @s"
+ctl give hostilenetworks:nether_prediction 2 >/dev/null
+ctl wait 4
+got=$(ctl inventory | jq -r '.counts["hostilenetworks:nether_prediction"] // 0')
+[ "$got" = 2 ] || fail "give nether_prediction 2 read back $got: $(ctl inventory | jq -c '.counts')"
+echo "  hostilenetworks:nether_prediction x2: ok"
 ctl give hostilenetworks:not_a_real_item 1 >/dev/null 2>&1 || true
 ctl wait 4
 got=$(ctl inventory | jq -r '.counts["hostilenetworks:not_a_real_item"] // 0')
@@ -1653,4 +3653,4 @@ if [ -n "$CONTROL_GAME" ]; then
     ctl quit >/dev/null 2>&1 || true
 fi
 
-echo "PASS: the chamber ran a zombie simulation with FE (no model / no energy controls held), produced a base drop and a typed prediction, the fabricator turned that prediction into iron ingot x8 through its own palette click, a training run upgraded the model to 21 data with no loot and a self-aware model was refused (cannot_train), a skeleton model ran the same loop and its prediction fabricated bone x24 (arrow and skeleton_skull rows untouched), a creeper model ran the same loop and its prediction fabricated gunpowder x32 (creeper_head row untouched, zombie and skeleton outputs unchanged), a spider model ran the same loop and its prediction fabricated string x32 (spider_eye and cobweb rows untouched, zombie, skeleton and creeper outputs unchanged), a drowned model ran the same loop twice (FE -239x128 each run) and its predictions fabricated rotten_flesh x64 (row 0) and copper_ingot x8 (row 1, rotten_flesh still x64, zombie, skeleton, creeper and spider outputs unchanged), a phantom model ran the same loop (FE -239x128) and its prediction fabricated phantom_membrane x8 (row 0, zombie, skeleton, creeper, spider and drowned outputs unchanged), a slime model ran the same loop twice (FE -239x128 each run) and its predictions fabricated slime_ball x32 (row 0) and slime_block x3 (row 1, slime_ball still x32, zombie, skeleton, creeper, spider, drowned and phantom outputs unchanged), a cow model ran the same loop twice (FE -239x64 each run) and its predictions fabricated beef x32 (row 0) and leather x24 (row 1, beef still x32, zombie, skeleton, creeper, spider, drowned, phantom and slime outputs unchanged), a squid model ran the same loop (FE -239x32) and its prediction fabricated ink_sac x32 (row 0, zombie, skeleton, creeper, spider, drowned, phantom, slime and cow outputs unchanged), a pig model ran the same loop (FE -239x64) and its prediction fabricated porkchop x32 (row 0, zombie, skeleton, creeper, spider, drowned, phantom, slime, cow and squid outputs unchanged), a breeze model ran the same loop (FE -239x256) and its prediction fabricated breeze_rod x16 (row 0, zombie, skeleton, creeper, spider, drowned, phantom, slime, cow, squid and pig outputs unchanged), a chicken model ran the same loop twice (FE -239x64 each run) and its predictions fabricated chicken x32 (row 0) and feather x24 (row 1, chicken still x32, every earlier output unchanged), a cod model ran the same loop twice (FE -239x32 each run) and its predictions fabricated cod x32 (row 0) and bone_meal x2 (row 1, cod still x32, every earlier output unchanged), a witch model ran the same loop twice (FE -239x256 each run) and its predictions fabricated redstone x16 (row 0) and glass_bottle x16 (row 5, redstone still x16, every earlier output unchanged), a glow_squid model ran the same loop (FE -239x32) and its prediction fabricated glow_ink_sac x32 (row 0, redstone and glass_bottle moved to the inventory first, every earlier output unchanged), all three carried recipes crafted and consumed their ingredients, every carried item was given and read back with an unknown id refused, and both loot tables dropped their machine to a survival pickaxe (no-selection, wrong-item, no-energy and comparator-alone controls held); a plain barrel is not a machine"
+echo "PASS: the chamber ran a zombie simulation with FE (no model / no energy controls held), produced a base drop and a typed prediction, the fabricator turned that prediction into iron ingot x8 through its own palette click, a training run upgraded the model to 21 data with no loot and a self-aware model was refused (cannot_train), a skeleton model ran the same loop and its prediction fabricated bone x24 (arrow and skeleton_skull rows untouched), a creeper model ran the same loop and its prediction fabricated gunpowder x32 (creeper_head row untouched, zombie and skeleton outputs unchanged), a spider model ran the same loop and its prediction fabricated string x32 (spider_eye and cobweb rows untouched, zombie, skeleton and creeper outputs unchanged), a drowned model ran the same loop twice (FE -239x128 each run) and its predictions fabricated rotten_flesh x64 (row 0) and copper_ingot x8 (row 1, rotten_flesh still x64, zombie, skeleton, creeper and spider outputs unchanged), a phantom model ran the same loop (FE -239x128) and its prediction fabricated phantom_membrane x8 (row 0, zombie, skeleton, creeper, spider and drowned outputs unchanged), a slime model ran the same loop twice (FE -239x128 each run) and its predictions fabricated slime_ball x32 (row 0) and slime_block x3 (row 1, slime_ball still x32, zombie, skeleton, creeper, spider, drowned and phantom outputs unchanged), a cow model ran the same loop twice (FE -239x64 each run) and its predictions fabricated beef x32 (row 0) and leather x24 (row 1, beef still x32, zombie, skeleton, creeper, spider, drowned, phantom and slime outputs unchanged), a squid model ran the same loop (FE -239x32) and its prediction fabricated ink_sac x32 (row 0, zombie, skeleton, creeper, spider, drowned, phantom, slime and cow outputs unchanged), a pig model ran the same loop (FE -239x64) and its prediction fabricated porkchop x32 (row 0, zombie, skeleton, creeper, spider, drowned, phantom, slime, cow and squid outputs unchanged), a breeze model ran the same loop (FE -239x256) and its prediction fabricated breeze_rod x16 (row 0, zombie, skeleton, creeper, spider, drowned, phantom, slime, cow, squid and pig outputs unchanged), a chicken model ran the same loop twice (FE -239x64 each run) and its predictions fabricated chicken x32 (row 0) and feather x24 (row 1, chicken still x32, every earlier output unchanged), a cod model ran the same loop twice (FE -239x32 each run) and its predictions fabricated cod x32 (row 0) and bone_meal x2 (row 1, cod still x32, every earlier output unchanged), a witch model ran the same loop twice (FE -239x256 each run) and its predictions fabricated redstone x16 (row 0) and glass_bottle x16 (row 5, redstone still x16, every earlier output unchanged), a glow_squid model ran the same loop (FE -239x32) and its prediction fabricated glow_ink_sac x32 (row 0, redstone and glass_bottle moved to the inventory first, every earlier output unchanged), a mooshroom model ran the same loop four times (FE -239x64 each run) and its predictions fabricated beef x32 (row 0), leather x24 (row 1), red_mushroom x16 (row 2) and brown_mushroom x16 (row 3, every earlier output unchanged, the cow's beef/leather and the iron ingot parked in the inventory first), a snow_golem model ran the same loop (FE -239x64) and its prediction fabricated snowball x32 (row 0, brown_mushroom moved to the inventory first, every earlier output unchanged), an iron_golem model ran the same loop twice (FE -239x1024 each run) and its predictions fabricated iron_ingot x32 (row 0) and poppy x24 (row 1, every earlier output unchanged, the snowball stacks parked in the inventory first), an evoker model ran the same loop twice (FE -239x1024 each run) and its predictions fabricated totem_of_undying x2 (row 0) and emerald x16 (row 1, every earlier output unchanged, the iron_ingot, poppy and breeze_rod stacks parked in the inventory first), a vindicator model ran the same loop twice (FE -239x512 each run) and its predictions fabricated emerald x8 (row 0) and iron_axe x1 (row 1, every earlier output unchanged, the totem and emerald stacks parked in the inventory first), a polar_bear model ran the same loop twice (FE -239x64 each run) and its predictions fabricated cod x32 (row 0) and salmon x8 (row 1, every earlier output unchanged, the emerald and iron_axe stacks parked in the inventory first), a guardian model ran the same loop twice (FE -239x256 each run) and its predictions fabricated cod x24 (row 0) and prismarine_crystals x16 (row 1, every earlier output unchanged, the polar_bear cod and salmon stacks parked in the inventory first), an elder_guardian model ran the same loop seven times (FE -239x1024 each run) and its predictions fabricated cod x16 (row 0), salmon x2 (row 1), pufferfish x2 (row 2), tropical_fish x2 (row 3), prismarine_crystals x8 (row 4), prismarine_shard x24 (row 5) and wet_sponge x32 (row 6, every earlier output unchanged, seven stacks including the guardian cod and prismarine_crystals parked in the inventory first), a rabbit model ran the same loop three times (FE -239x64 each run) and its predictions fabricated rabbit_hide x32 (row 0), rabbit x32 (row 1) and rabbit_foot x8 (row 2, every earlier output unchanged, three stacks parked in the inventory first), a blaze model ran the same loop (FE -239x256) banking the carried nether_prediction as its base drop after one inference and its prediction fabricated blaze_rod x16 (row 0, its only row), a magma_cube model ran the same loop (FE -239x256) banking a second nether_prediction and its prediction fabricated magma_cream x32 (row 0, its only row, the blaze_rod and every earlier output unchanged), a ghast model ran the same loop twice (FE -239x256 each run) banking a third and fourth nether_prediction and its predictions fabricated ghast_tear x16 (row 0) and gunpowder x32 (row 1, magma_cream and every earlier output unchanged), a shulker model ran the same loop twice (FE -239x512 each run) banking end_prediction and its predictions fabricated shulker_shell x8 (row 0) and end_rod x4 (row 1, ghast_tear, gunpowder and every earlier output unchanged), a wither_skeleton model ran the same loop three times (FE -239x768 each run) banking nether_prediction and its predictions fabricated bone x24 (row 0), coal x32 (row 1) and wither_skeleton_skull x3 (row 2, shulker_shell, end_rod and every earlier output unchanged), a wither model ran the same loop twice (FE -239x2560 each run, the chamber recharged to its cap first) banking end_prediction and its predictions fabricated nether_star x1 each (row 0, its only row, the wither_skeleton rows and every earlier output unchanged, the totem stack parked in the inventory first), an enderman model ran the same loop twice (FE -239x512 each run, the chamber recharged to its cap first) merging its end_prediction into the base-drop slot that already held the wither runs' x2 (asserted base_before + row + 1) and its predictions fabricated ender_pearl x16 (row 0) and end_crystal x1 (row 1, the wither rows and every earlier output unchanged, the bone and coal stacks parked in the inventory first), an ender_dragon model ran the same loop twice (FE -239x4096 each run, the chamber recharged to its cap first) merging its end_prediction into the base-drop slot that already held the enderman runs' x4 (asserted base_before + row + 1) and its predictions fabricated dragon_breath x16 (row 0) and dragon_egg x1 (row 1, the enderman rows and every earlier output unchanged, the ender_pearl and end_crystal stacks parked in the inventory first), a warden model ran the same loop twice (FE -239x2560 each run, the chamber recharged to its cap first) merging its end_prediction into the base-drop slot that already held the ender_dragon runs' x6 (asserted base_before + row + 1) and its predictions fabricated echo_shard x2 (row 0) and sculk_catalyst x4 (row 1, the ender_dragon rows and every earlier output unchanged, the porkchop and rabbit_hide stacks parked in the inventory first), a zombified_piglin model ran the same loop twice (FE -239x256 each run, the chamber recharged to its cap first) emptying the base-drop slot first (the warden runs' end_prediction cannot merge with its nether_prediction) and its predictions fabricated rotten_flesh x64 (row 0) and gold_ingot x8 (row 1, the warden rows and every earlier output unchanged, the blaze_rod and ink_sac stacks parked in the inventory first), a hoglin model ran the same loop twice (FE -239x256 each run, the chamber recharged to its cap first) merging its nether_prediction into the base-drop slot that already held the zombified_piglin runs' x2 (asserted base_before + row + 1) and its predictions fabricated porkchop x32 (row 0) and leather x16 (row 1, the zombified_piglin rows and every earlier output unchanged, the magma_cream and slime_block stacks parked in the inventory first), every carried recipe crafted and consumed its ingredients, every carried item was given and read back with an unknown id refused, and both loot tables dropped their machine to a survival pickaxe (no-selection, wrong-item, no-energy and comparator-alone controls held); a plain barrel is not a machine"
