@@ -1,11 +1,11 @@
-# Package receipt — hostilenetworks 0.2.65
+# Package receipt — hostilenetworks 0.2.66
 
 | field | value |
 |---|---|
-| version | `0.2.65` |
+| version | `0.2.66` |
 | file | `hostilenetworks.hmod` |
-| bytes | 90,732 |
-| sha256 | `9010ceaa218042aca0c711e9114fb7c5cfdbff03ce821d85402cb759f76982cd` |
+| bytes | 90,875 |
+| sha256 | `2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c` |
 | source | this tag — the tree here is the source that produced the archive |
 | game | 26.3 |
 | horizon | `ee172b7b26ebc080a62d0914363e5e3c4de68c84` |

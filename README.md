@@ -10,7 +10,7 @@ textures, lang, menus, recipes and loot tables are the `assets/` and `data/`
 here, and the behaviour is the one `impl mod_api::Hooks` in `src/lib.rs`.
 
 - `src/runtime.rs` — the pure rules (model tiers, the chamber's run, the
-  fabricator's production, the carried model table), with its 83 tests.
+  fabricator's production, the carried model table), with its 84 tests.
 - `src/support.rs` — the glue: each machine's block entity, tick, screen, draw,
   click and menu button as one **Part**, its slots/FE buffer/menu as
   **declarations**, the item components, and the `/hostilenetworks` harness
@@ -25,20 +25,20 @@ Predictions (2,000,000 FE buffer, 240-tick inference runs), and the Loot
 Fabricator turns a Prediction into the model's real drops (60 ticks, 256 FE a
 tick, 16 outputs, a palette on its own screen). **Training mode** is the chamber's other half: a 300-tick run at 1.2× the energy adds one data to the
 model and produces no loot, and a self-aware model is refused (`cannot_train`).
-63 model tables are carried: the 54 entity models (zombie, skeleton, creeper,
+64 model tables are carried: the 55 entity models (zombie, skeleton, creeper,
 spider, drowned, phantom, slime, cow, squid, pig, breeze, chicken, cod, witch,
 glow_squid, mooshroom, snow_golem, iron_golem, evoker, vindicator, polar_bear,
 guardian, elder_guardian, rabbit, blaze, magma_cube, ghast, shulker,
 wither_skeleton, wither, enderman, ender_dragon, warden, zombified_piglin,
 hoglin, sheep, wraith, fire_beetle, kobold, redcap, stable_ice_core, deer,
-death_tome, skeleton_druid, carminite_golem, helmet_crab, snow_queen, lich, hydra, yeti, raven, minotaur, naga, towerwood_borer) and the nine block models (coal_ore, copper_ore, diamond_ore,
+death_tome, skeleton_druid, carminite_golem, helmet_crab, snow_queen, lich, hydra, yeti, raven, minotaur, naga, towerwood_borer, troll) and the nine block models (coal_ore, copper_ore, diamond_ore,
 emerald_ore, gold_ore, iron_ore, lapis_ore, nether_quartz_ore, redstone_ore), each
 optional upstream row excluded
 because its mod is not ported.
 
 Not yet ported: kill-driven model data (upstream upgrades models inside a Deep
 Learner, so this needs that item first), blank-model attunement (blocked: the
-pin's entity-interaction events carry no player), the remaining 14 of the jar's
+pin's entity-interaction events carry no player), the remaining 13 of the jar's
 77 data-model rows, the Deep Learner, the Data Center and its Queue mode, the
 redstone modes and a faithful
 custom GUI background. See [`notes.md`](notes.md) for the full gap list, the

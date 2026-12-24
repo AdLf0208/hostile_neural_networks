@@ -253,3 +253,10 @@ the family inventory and coverage table live in [`notes.md`](notes.md).
   variants). The one row (`twilightforest:borer_essence` x8) is carried as data
   only - the item does not exist in this world, and the in-game leg proves the
   fabricator consumes the prediction writing nothing.
+- 0.2.66 (the troll model row) added no content file either: one model table
+  row in `src/runtime.rs` (the jar's `twilightforest/troll.json`; its
+  `neoforge:mod_loaded(twilightforest)` condition is recorded in `notes.md`, not
+  modelled, and it declares no variants). The one row
+  (`twilightforest:magic_beans` x4) is carried as data only - the item does not
+  exist in this world, and the in-game leg proves the fabricator consumes the
+  prediction writing nothing.
