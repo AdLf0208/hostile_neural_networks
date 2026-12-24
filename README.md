@@ -10,7 +10,7 @@ textures, lang, menus, recipes and loot tables are the `assets/` and `data/`
 here, and the behaviour is the one `impl mod_api::Hooks` in `src/lib.rs`.
 
 - `src/runtime.rs` — the pure rules (model tiers, the chamber's run, the
-  fabricator's production, the carried model table), with its 35 tests.
+  fabricator's production, the carried model table), with its 83 tests.
 - `src/support.rs` — the glue: each machine's block entity, tick, screen, draw,
   click and menu button as one **Part**, its slots/FE buffer/menu as
   **declarations**, the item components, and the `/hostilenetworks` harness
@@ -25,14 +25,21 @@ Predictions (2,000,000 FE buffer, 240-tick inference runs), and the Loot
 Fabricator turns a Prediction into the model's real drops (60 ticks, 256 FE a
 tick, 16 outputs, a palette on its own screen). **Training mode** is the chamber's other half: a 300-tick run at 1.2× the energy adds one data to the
 model and produces no loot, and a self-aware model is refused (`cannot_train`).
-Fifteen model tables are carried (zombie, skeleton, creeper, spider, drowned,
-phantom, slime, cow, squid, pig, breeze, chicken, cod, witch, glow_squid), each
-optional upstream row excluded because its mod is not ported.
+63 model tables are carried: the 54 entity models (zombie, skeleton, creeper,
+spider, drowned, phantom, slime, cow, squid, pig, breeze, chicken, cod, witch,
+glow_squid, mooshroom, snow_golem, iron_golem, evoker, vindicator, polar_bear,
+guardian, elder_guardian, rabbit, blaze, magma_cube, ghast, shulker,
+wither_skeleton, wither, enderman, ender_dragon, warden, zombified_piglin,
+hoglin, sheep, wraith, fire_beetle, kobold, redcap, stable_ice_core, deer,
+death_tome, skeleton_druid, carminite_golem, helmet_crab, snow_queen, lich, hydra, yeti, raven, minotaur, naga, towerwood_borer) and the nine block models (coal_ore, copper_ore, diamond_ore,
+emerald_ore, gold_ore, iron_ore, lapis_ore, nether_quartz_ore, redstone_ore), each
+optional upstream row excluded
+because its mod is not ported.
 
 Not yet ported: kill-driven model data (upstream upgrades models inside a Deep
 Learner, so this needs that item first), blank-model attunement (blocked: the
-pin's entity-interaction events carry no player), the other 44 entity and
-10 block models, the Deep Learner, the Data Center and its Queue mode, the
+pin's entity-interaction events carry no player), the remaining 14 of the jar's
+77 data-model rows, the Deep Learner, the Data Center and its Queue mode, the
 redstone modes and a faithful
 custom GUI background. See [`notes.md`](notes.md) for the full gap list, the
 deviations, the coverage table and the helper→hook map.
@@ -48,8 +55,8 @@ MIT allows derivatives, approval is still required.
   [`../_shared/evidence/hostilenetworks/`](../_shared/evidence/hostilenetworks/) and
   [`../_shared/evidence/hostilenetworks-e2e/`](../_shared/evidence/hostilenetworks-e2e/)
 
-Pinned to SDK `7ec3f5b46c2cd06bff377e8080bffef3e7edff19` / mixins
-`e59da9094f0c2fdda6c627fe9eff22dec6a906f0` for game 26.3 (launcher 0.2.110).
+Pinned to SDK `ee172b7b26ebc080a62d0914363e5e3c4de68c84` / mixins
+`4b21053b491513f3991272cca1898e39889de06c` for game 26.4.1 (launcher 0.2.123).
 The slice pipeline is GitHub Actions (`test/github-actions-hostilenetworks` in
 `AdLf0208/hostile_neural_networks`) via `ports/tools/gh-slice.sh`:
 
@@ -62,6 +69,6 @@ bash ports/tools/gh-slice.sh mirror hostilenetworks <run-id>
 ```
 
 The in-game leg runs inside that hosted workflow (`tools/e2e.sh` on the
-branch: ladder, native build, then the harness). The 0.2.17 legs are `PASS` +
-`EXIT:0` and `SELFTEST=1` `EXIT:1` in
-`../_shared/evidence/github-actions-probes/hostilenetworks/run-49901755521/`.
+branch: ladder, native build, then the harness). Each slice's legs are `PASS` +
+`EXIT:0` and `SELFTEST=1` `EXIT:1` under
+`../_shared/evidence/github-actions-probes/hostilenetworks/run-<id>/`.

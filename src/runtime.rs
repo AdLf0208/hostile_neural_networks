@@ -483,10 +483,894 @@ pub const GLOW_SQUID: Model = Model {
     fab_drops: &[("minecraft:glow_ink_sac", 32)],
 };
 
+/// `minecraft:mooshroom` (gap 3 subset, 0.2.18). No optional rows upstream and
+/// `variants` is empty, so the four non-optional fabricator rows are the whole
+/// model.
+pub const MOOSHROOM: Model = Model {
+    id: "hostilenetworks:mooshroom",
+    name: "Mooshroom",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:beef", 32),
+        ("minecraft:leather", 24),
+        ("minecraft:red_mushroom", 16),
+        ("minecraft:brown_mushroom", 16),
+    ],
+};
+
+/// `minecraft:snow_golem` (gap 3 subset, 0.2.19). `reliquary:frozen_core` is
+/// `optional` upstream and is left out, as with the zombie; snowball is the
+/// only non-optional row and `variants` is empty, so the main row is the
+/// whole model.
+pub const SNOW_GOLEM: Model = Model {
+    id: "hostilenetworks:snow_golem",
+    name: "Snow Golem",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:snowball", 32)],
+};
+
+/// `minecraft:iron_golem` (gap 3 subset, 0.2.20). No optional rows upstream
+/// and `variants` is empty, so the two non-optional fabricator rows are the
+/// whole model.
+pub const IRON_GOLEM: Model = Model {
+    id: "hostilenetworks:iron_golem",
+    name: "Iron Golem",
+    sim_cost: 1024,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:iron_ingot", 32), ("minecraft:poppy", 24)],
+};
+
+/// `minecraft:evoker` (gap 3 subset, 0.2.21). No optional rows upstream and
+/// `variants` is empty, so the two non-optional fabricator rows are the whole
+/// model.
+pub const EVOKER: Model = Model {
+    id: "hostilenetworks:evoker",
+    name: "Evoker",
+    sim_cost: 1024,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:totem_of_undying", 2), ("minecraft:emerald", 16)],
+};
+
+/// `minecraft:vindicator` (gap 3 subset, 0.2.22). No optional rows upstream
+/// and `variants` is empty, so the two non-optional fabricator rows are the
+/// whole model.
+pub const VINDICATOR: Model = Model {
+    id: "hostilenetworks:vindicator",
+    name: "Vindicator",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:emerald", 8), ("minecraft:iron_axe", 1)],
+};
+
+/// `minecraft:polar_bear` (gap 3 subset, 0.2.23). `potionsmaster:gallbladder`
+/// is `optional` upstream and is left out, as with the zombie; `variants` is
+/// empty, so the carried rows are cod x32 and salmon x8.
+pub const POLAR_BEAR: Model = Model {
+    id: "hostilenetworks:polar_bear",
+    name: "Polar Bear",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:cod", 32), ("minecraft:salmon", 8)],
+};
+
+/// `minecraft:guardian` (gap 3 subset, 0.2.24). `reliquary:guardian_spike` is
+/// `optional` upstream and is left out, as with the zombie; `variants` is
+/// empty, so the carried rows are cod x24 and prismarine_crystals x16.
+pub const GUARDIAN: Model = Model {
+    id: "hostilenetworks:guardian",
+    name: "Guardian",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[("minecraft:cod", 24), ("minecraft:prismarine_crystals", 16)],
+};
+
+/// `minecraft:elder_guardian` (gap 3 subset, 0.2.25). No optional rows upstream
+/// and `variants` is empty, so the seven non-optional fabricator rows are the
+/// whole model.
+pub const ELDER_GUARDIAN: Model = Model {
+    id: "hostilenetworks:elder_guardian",
+    name: "Elder Guardian",
+    sim_cost: 1024,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:cod", 16),
+        ("minecraft:salmon", 2),
+        ("minecraft:pufferfish", 2),
+        ("minecraft:tropical_fish", 2),
+        ("minecraft:prismarine_crystals", 8),
+        ("minecraft:prismarine_shard", 24),
+        ("minecraft:wet_sponge", 32),
+    ],
+};
+
+/// `minecraft:rabbit` (gap 3 subset, 0.2.26). No optional rows upstream; the
+/// twilightforest `dwarf_rabbit` variant id is not carried (attunement stays
+/// blocked, so only the main `minecraft:rabbit` row is modelled) and the three
+/// non-optional fabricator rows are the whole model.
+pub const RABBIT: Model = Model {
+    id: "hostilenetworks:rabbit",
+    name: "Rabbit",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:rabbit_hide", 32),
+        ("minecraft:rabbit", 32),
+        ("minecraft:rabbit_foot", 8),
+    ],
+};
+
+/// `minecraft:blaze` (gap 3 subset, 0.2.27). `reliquary:molten_core` is
+/// `optional` upstream and is left out, as with the zombie. Its base drop is
+/// `hostilenetworks:nether_prediction`, carried since 0.2.27 (gap 7 subset).
+pub const BLAZE: Model = Model {
+    id: "hostilenetworks:blaze",
+    name: "Blaze",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:nether_prediction", 1),
+    fab_drops: &[("minecraft:blaze_rod", 16)],
+};
+
+/// `minecraft:magma_cube` (gap 3 subset, 0.2.28). `reliquary:molten_core` is
+/// `optional` upstream and is left out, as with the zombie. Its base drop is
+/// `hostilenetworks:nether_prediction`, carried since 0.2.27 (gap 7 subset).
+pub const MAGMA_CUBE: Model = Model {
+    id: "hostilenetworks:magma_cube",
+    name: "Magma Cube",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:nether_prediction", 1),
+    fab_drops: &[("minecraft:magma_cream", 32)],
+};
+
+/// `minecraft:ghast` (gap 3 subset, 0.2.29). `reliquary:catalyzing_gland` is
+/// `optional` upstream and is left out, as with the zombie; its two
+/// twilightforest `variants` are not carried (attunement stays blocked). Its
+/// base drop is `hostilenetworks:nether_prediction`, carried since 0.2.27
+/// (gap 7 subset).
+pub const GHAST: Model = Model {
+    id: "hostilenetworks:ghast",
+    name: "Ghast",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:nether_prediction", 1),
+    fab_drops: &[("minecraft:ghast_tear", 16), ("minecraft:gunpowder", 32)],
+};
+
+/// `minecraft:shulker` (gap 3 subset, 0.2.30). No optional rows upstream and
+/// `variants` is empty, so the two non-optional fabricator rows are the whole
+/// model. Its base drop is `hostilenetworks:end_prediction`, carried since
+/// 0.2.27 (gap 7 subset) - the first model to bank it.
+pub const SHULKER: Model = Model {
+    id: "hostilenetworks:shulker",
+    name: "Shulker",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:end_prediction", 1),
+    fab_drops: &[("minecraft:shulker_shell", 8), ("minecraft:end_rod", 4)],
+};
+
+/// `minecraft:wither_skeleton` (gap 3 subset, 0.2.31). `wstweaks:fragment`
+/// and `reliquary:withered_rib` are `optional` upstream and are left out, as
+/// with the zombie; the three non-optional rows are the whole model and
+/// `variants` is empty. Its base drop is `hostilenetworks:nether_prediction`,
+/// the second model to bank it after the blaze family.
+pub const WITHER_SKELETON: Model = Model {
+    id: "hostilenetworks:wither_skeleton",
+    name: "Wither Skeleton",
+    sim_cost: 768,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:nether_prediction", 1),
+    fab_drops: &[
+        ("minecraft:bone", 24),
+        ("minecraft:coal", 32),
+        ("minecraft:wither_skeleton_skull", 3),
+    ],
+};
+
+/// `minecraft:wither` (gap 3 subset, 0.2.32). `variants` is empty and the one
+/// non-optional fabricator row is the whole model. Its base drop is
+/// `hostilenetworks:end_prediction`, the second model to bank it after the
+/// shulker.
+pub const WITHER: Model = Model {
+    id: "hostilenetworks:wither",
+    name: "Wither",
+    sim_cost: 2560,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:end_prediction", 1),
+    fab_drops: &[("minecraft:nether_star", 1)],
+};
+
+/// `minecraft:enderman` (gap 3 subset, 0.2.33). Its eighteen
+/// `endermanoverhaul:*` `variants` are not carried (attunement stays blocked),
+/// and the `evilcraft:ender_tear` and `reliquary:nebulous_heart` rows are
+/// `optional` upstream, left out as with the zombie. Its base drop is
+/// `hostilenetworks:end_prediction`, the third model to bank it after the
+/// shulker and the wither.
+pub const ENDERMAN: Model = Model {
+    id: "hostilenetworks:enderman",
+    name: "Enderman",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:end_prediction", 1),
+    fab_drops: &[("minecraft:ender_pearl", 16), ("minecraft:end_crystal", 1)],
+};
+
+/// `minecraft:ender_dragon` (gap 3 subset, 0.2.34). `variants` is empty and
+/// both fabricator rows are non-optional, so the two rows are the whole model.
+/// Its base drop is `hostilenetworks:end_prediction`, the fourth model to bank
+/// it after the shulker, the wither and the enderman.
+pub const ENDER_DRAGON: Model = Model {
+    id: "hostilenetworks:ender_dragon",
+    name: "Ender Dragon",
+    sim_cost: 4096,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:end_prediction", 1),
+    fab_drops: &[("minecraft:dragon_breath", 16), ("minecraft:dragon_egg", 1)],
+};
+
+/// `minecraft:warden` (gap 3 subset, 0.2.35). The
+/// `deeperdarker:heart_of_the_deep`, `deeperdarker:warden_carapace` and
+/// `apothic_enchanting:warden_tendril` rows are `optional` upstream and are left
+/// out, as with the zombie (their mods are not carried); the two non-optional
+/// rows are the whole model. Its base drop is `hostilenetworks:end_prediction`,
+/// the fifth model to bank it after the shulker, the wither, the enderman and
+/// the ender_dragon.
+pub const WARDEN: Model = Model {
+    id: "hostilenetworks:warden",
+    name: "Warden",
+    sim_cost: 2560,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:end_prediction", 1),
+    fab_drops: &[("minecraft:echo_shard", 2), ("minecraft:sculk_catalyst", 4)],
+};
+
+/// `minecraft:zombified_piglin` (gap 3 subset, 0.2.36). Its one
+/// `minecraft:piglin` variant is not carried (attunement stays blocked); the
+/// two non-optional fabricator rows are the whole model. Its base drop is
+/// `hostilenetworks:nether_prediction`, carried since 0.2.27 (gap 7 subset).
+pub const ZOMBIFIED_PIGLIN: Model = Model {
+    id: "hostilenetworks:zombified_piglin",
+    name: "Zombified Piglin",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:nether_prediction", 1),
+    fab_drops: &[("minecraft:rotten_flesh", 64), ("minecraft:gold_ingot", 8)],
+};
+
+/// `minecraft:hoglin` (gap 3 subset, 0.2.37). Its one `minecraft:zoglin`
+/// variant is not carried (attunement stays blocked) and there is no optional
+/// row upstream, so the two non-optional fabricator rows are the whole model.
+/// Its base drop is `hostilenetworks:nether_prediction`, carried since 0.2.27
+/// (gap 7 subset).
+pub const HOGLIN: Model = Model {
+    id: "hostilenetworks:hoglin",
+    name: "Hoglin",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:nether_prediction", 1),
+    fab_drops: &[("minecraft:porkchop", 32), ("minecraft:leather", 16)],
+};
+
+/// `minecraft:sheep` (gap 3 subset, 0.2.38). Its one
+/// `twilightforest:bighorn_sheep` variant is not carried (attunement stays
+/// blocked), and the `potionsmaster:bezoar` row is `optional` upstream and is
+/// left out, as with the zombie. The sixteen dyed wools and mutton are the
+/// seventeen non-optional rows, in the jar's table order.
+pub const SHEEP: Model = Model {
+    id: "hostilenetworks:sheep",
+    name: "Sheep",
+    sim_cost: 64,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:overworld_prediction", 1),
+    fab_drops: &[
+        ("minecraft:white_wool", 32),
+        ("minecraft:orange_wool", 32),
+        ("minecraft:magenta_wool", 32),
+        ("minecraft:light_blue_wool", 32),
+        ("minecraft:yellow_wool", 32),
+        ("minecraft:lime_wool", 32),
+        ("minecraft:pink_wool", 32),
+        ("minecraft:gray_wool", 32),
+        ("minecraft:light_gray_wool", 32),
+        ("minecraft:cyan_wool", 32),
+        ("minecraft:purple_wool", 32),
+        ("minecraft:blue_wool", 32),
+        ("minecraft:brown_wool", 32),
+        ("minecraft:green_wool", 32),
+        ("minecraft:red_wool", 32),
+        ("minecraft:black_wool", 32),
+        ("minecraft:mutton", 32),
+    ],
+};
+
+/// `minecraft:coal_ore` (gap 3 subset, 0.2.39), the first **block** model
+/// (`data/hostilenetworks/data_models/blocks/coal_ore.json`). Its
+/// `minecraft:deepslate_coal_ore` variant is not carried (attunement stays
+/// blocked), the `not_silk_touch` upgrade condition belongs to the break side
+/// (gap 1), and the `block_data_models_enabled` condition is the mod's own
+/// config gate, which this port does not carry.
+pub const COAL_ORE: Model = Model {
+    id: "hostilenetworks:coal_ore",
+    name: "Coal Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[("minecraft:coal", 16)],
+};
+
+/// `minecraft:copper_ore` (gap 3 subset, 0.2.40), the second **block** model
+/// (`data/hostilenetworks/data_models/blocks/copper_ore.json`). Its
+/// `minecraft:deepslate_copper_ore` variant is not carried (attunement stays
+/// blocked), the `not_silk_touch` upgrade condition belongs to the break side
+/// (gap 1), and the `block_data_models_enabled` condition is the mod's own
+/// config gate, which this port does not carry.
+pub const COPPER_ORE: Model = Model {
+    id: "hostilenetworks:copper_ore",
+    name: "Copper Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[("minecraft:raw_copper", 16)],
+};
+
+/// `minecraft:diamond_ore` (gap 3 subset, 0.2.41), the third **block** model
+/// (`data/hostilenetworks/data_models/blocks/diamond_ore.json`). Its
+/// `minecraft:deepslate_diamond_ore` variant is not carried (attunement stays
+/// blocked), the `not_silk_touch` upgrade condition belongs to the break side
+/// (gap 1), and the `block_data_models_enabled` condition is the mod's own
+/// config gate, which this port does not carry.
+pub const DIAMOND_ORE: Model = Model {
+    id: "hostilenetworks:diamond_ore",
+    name: "Diamond Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[("minecraft:diamond", 6)],
+};
+
+/// `minecraft:emerald_ore` (gap 3 subset, 0.2.42), the fourth **block** model
+/// (`data/hostilenetworks/data_models/blocks/emerald_ore.json`). Its
+/// `minecraft:deepslate_emerald_ore` variant is not carried (attunement stays
+/// blocked), the `not_silk_touch` upgrade condition belongs to the break side
+/// (gap 1), and the `block_data_models_enabled` condition is the mod's own
+/// config gate, which this port does not carry.
+pub const EMERALD_ORE: Model = Model {
+    id: "hostilenetworks:emerald_ore",
+    name: "Emerald Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[("minecraft:emerald", 6)],
+};
+
+/// `minecraft:gold_ore` (gap 3 subset, 0.2.43), the fifth **block** model
+/// (`data/hostilenetworks/data_models/blocks/gold_ore.json`). Its
+/// `minecraft:deepslate_gold_ore` and `minecraft:nether_gold_ore` variants are
+/// not carried (attunement stays blocked), the `not_silk_touch` upgrade
+/// condition belongs to the break side (gap 1), and the
+/// `block_data_models_enabled` condition is the mod's own config gate, which
+/// this port does not carry.
+pub const GOLD_ORE: Model = Model {
+    id: "hostilenetworks:gold_ore",
+    name: "Gold Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[("minecraft:raw_gold", 12)],
+};
+
+/// `minecraft:iron_ore` (gap 3 subset, 0.2.44), the sixth **block** model
+/// (`data/hostilenetworks/data_models/blocks/iron_ore.json`). Its
+/// `minecraft:deepslate_iron_ore` variant is not carried (attunement stays
+/// blocked), the `not_silk_touch` upgrade condition belongs to the break side
+/// (gap 1), and the `block_data_models_enabled` condition is the mod's own
+/// config gate, which this port does not carry.
+pub const IRON_ORE: Model = Model {
+    id: "hostilenetworks:iron_ore",
+    name: "Iron Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[("minecraft:raw_iron", 12)],
+};
+
+/// `minecraft:lapis_ore` (gap 3 subset, 0.2.45), the seventh **block** model
+/// (`data/hostilenetworks/data_models/blocks/lapis_ore.json`). Its
+/// `minecraft:deepslate_lapis_ore` variant is not carried (attunement stays
+/// blocked), the `not_silk_touch` upgrade condition belongs to the break side
+/// (gap 1), and the `block_data_models_enabled` condition is the mod's own
+/// config gate, which this port does not carry.
+pub const LAPIS_ORE: Model = Model {
+    id: "hostilenetworks:lapis_ore",
+    name: "Lapis Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[("minecraft:lapis_lazuli", 16)],
+};
+
+/// `minecraft:nether_quartz_ore` (gap 3 subset, 0.2.46), the eighth **block**
+/// model (`data/hostilenetworks/data_models/blocks/nether_quartz_ore.json`). It
+/// declares no variant; the `not_silk_touch` upgrade condition belongs to the
+/// break side (gap 1), and the `block_data_models_enabled` condition is the
+/// mod's own config gate, which this port does not carry.
+pub const NETHER_QUARTZ_ORE: Model = Model {
+    id: "hostilenetworks:nether_quartz_ore",
+    name: "Nether Quartz Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:netherrack", 1),
+    fab_drops: &[("minecraft:quartz", 12)],
+};
+
+/// `minecraft:redstone_ore` (gap 3 subset, 0.2.47), the ninth **block** model
+/// (`data/hostilenetworks/data_models/blocks/redstone_ore.json`). Its
+/// `minecraft:deepslate_redstone_ore` variant is not carried (attunement stays
+/// blocked), the `not_silk_touch` upgrade condition belongs to the break side
+/// (gap 1), and the `block_data_models_enabled` condition is the mod's own
+/// config gate, which this port does not carry.
+pub const REDSTONE_ORE: Model = Model {
+    id: "hostilenetworks:redstone_ore",
+    name: "Redstone Ore",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("minecraft:cobblestone", 1),
+    fab_drops: &[
+        ("minecraft:redstone", 16),
+        ("minecraft:repeater", 4),
+        ("minecraft:comparator", 4),
+    ],
+};
+
+/// `twilightforest:wraith` (gap 3 subset, 0.2.48), the first model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/wraith.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop
+/// `hostilenetworks:twilight_prediction` is carried since 0.2.48 (gap 7 subset).
+pub const WRAITH: Model = Model {
+    id: "hostilenetworks:wraith",
+    name: "Wraith",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("minecraft:glowstone_dust", 32)],
+};
+
+/// `twilightforest:fire_beetle` (gap 3 subset, 0.2.49), the second model from the
+/// jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/fire_beetle.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; the optional
+/// `reliquary:catalyzing_gland` x2 fabricator row is left out (Reliquary is not
+/// ported), so gunpowder x32 is its only row.
+pub const FIRE_BEETLE: Model = Model {
+    id: "hostilenetworks:fire_beetle",
+    name: "Fire Beetle",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("minecraft:gunpowder", 32)],
+};
+
+/// `twilightforest:kobold` (gap 3 subset, 0.2.50), the third model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/kobold.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; its three fabricator rows are
+/// all vanilla items (wheat x32, gold nugget x16, candle x8), none optional.
+pub const KOBOLD: Model = Model {
+    id: "hostilenetworks:kobold",
+    name: "Kobold",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("minecraft:wheat", 32),
+        ("minecraft:gold_nugget", 16),
+        ("minecraft:candle", 8),
+    ],
+};
+
+/// `twilightforest:redcap` (gap 3 subset, 0.2.51), the fourth model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/redcap.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in); its `variants` (`twilightforest:redcap_sapper`) are
+/// not carried. Its base drop is the carried `hostilenetworks:twilight_prediction`;
+/// its two fabricator rows are vanilla items (coal x32, iron pickaxe x1).
+pub const REDCAP: Model = Model {
+    id: "hostilenetworks:redcap",
+    name: "Redcap",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("minecraft:coal", 32), ("minecraft:iron_pickaxe", 1)],
+};
+
+/// `twilightforest:stable_ice_core` (gap 3 subset, 0.2.52), the fifth model from
+/// the jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/stable_ice_core.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in); its `variants` (`twilightforest:ice_crystal`,
+/// `twilightforest:unstable_ice_core`) are not carried. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; its two fabricator rows are
+/// vanilla items (snowball x32, ice x8), none optional. The jar names it
+/// `name.hostilenetworks.twilight_ice` -> "Twilight Ice Elemental".
+pub const STABLE_ICE_CORE: Model = Model {
+    id: "hostilenetworks:stable_ice_core",
+    name: "Twilight Ice Elemental",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("minecraft:snowball", 32), ("minecraft:ice", 8)],
+};
+
+/// `twilightforest:deer` (gap 3 subset, 0.2.53), the sixth model from the jar's
+/// `twilightforest/` subfolder (`data/hostilenetworks/data_models/twilightforest/deer.json`).
+/// Its `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in); its `variants` (`naturalist:deer`) are not carried. Its base
+/// drop is the carried `hostilenetworks:twilight_prediction`; row 0 is
+/// `twilightforest:raw_venison`, an item this world does not have (the row is carried as
+/// data - the fabricator consumes the prediction and writes nothing, never a ghost item)
+/// and row 1 is vanilla leather; the three optional rows are excluded. The jar has no
+/// `name`, so the entity's description "Deer" is the name.
+pub const DEER: Model = Model {
+    id: "hostilenetworks:deer",
+    name: "Deer",
+    sim_cost: 128,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("twilightforest:raw_venison", 32),
+        ("minecraft:leather", 24),
+    ],
+};
+
+/// `twilightforest:death_tome` (gap 3 subset, 0.2.54), the seventh model from the
+/// jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/death_tome.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; rows 0-2 are vanilla items
+/// (paper x32, book x16, writable book x4), and row 3 is
+/// `twilightforest:magic_map_focus`, an item this world does not have (the row is
+/// carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item). The jar has no `name`, so the entity's description
+/// "Death Tome" is the name.
+pub const DEATH_TOME: Model = Model {
+    id: "hostilenetworks:death_tome",
+    name: "Death Tome",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("minecraft:paper", 32),
+        ("minecraft:book", 16),
+        ("minecraft:writable_book", 4),
+        ("twilightforest:magic_map_focus", 1),
+    ],
+};
+
+/// `twilightforest:skeleton_druid` (gap 3 subset, 0.2.55), the eighth model from
+/// the jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/skeleton_druid.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; row 0 is
+/// `twilightforest:torchberries`, an item this world does not have (the row is
+/// carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item), rows 1-2 are vanilla bone and skeleton skull, and the
+/// optional `reliquary:rib_bone` is excluded. The jar has no `name`, so the
+/// entity's description "Skeleton Druid" is the name.
+pub const SKELETON_DRUID: Model = Model {
+    id: "hostilenetworks:skeleton_druid",
+    name: "Skeleton Druid",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("twilightforest:torchberries", 32),
+        ("minecraft:bone", 32),
+        ("minecraft:skeleton_skull", 4),
+    ],
+};
+
+/// `twilightforest:carminite_golem` (gap 3 subset, 0.2.56), the ninth model from
+/// the jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/carminite_golem.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; row 0 is
+/// `twilightforest:towerwood`, an item this world does not have (the row is
+/// carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item), and row 1 is a vanilla iron ingot. The jar has no
+/// `name`, so the entity's description "Carminite Golem" is the name.
+pub const CARMINITE_GOLEM: Model = Model {
+    id: "hostilenetworks:carminite_golem",
+    name: "Carminite Golem",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("twilightforest:towerwood", 32),
+        ("minecraft:iron_ingot", 16),
+    ],
+};
+
+/// `twilightforest:helmet_crab` (gap 3 subset, 0.2.57), the tenth model from the
+/// jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/helmet_crab.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; row 0 is
+/// `twilightforest:armor_shard`, an item this world does not have (the row is
+/// carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item), and row 1 is vanilla cod. The jar has no `name`, so the
+/// entity's description "Helmet Crab" is the name.
+pub const HELMET_CRAB: Model = Model {
+    id: "hostilenetworks:helmet_crab",
+    name: "Helmet Crab",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("twilightforest:armor_shard", 8), ("minecraft:cod", 24)],
+};
+
+/// `twilightforest:snow_queen` (gap 3 subset, 0.2.58), the eleventh model from
+/// the jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/snow_queen.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; rows 0-1 are vanilla snowball
+/// and packed ice, and rows 2-3 (`twilightforest:snow_queen_trophy`,
+/// `twilightforest:triple_bow`) are items this world does not have (carried as
+/// data - the fabricator consumes the prediction and writes nothing, never a
+/// ghost item). The jar has no `name`, so the entity's description "Snow Queen"
+/// is the name.
+pub const SNOW_QUEEN: Model = Model {
+    id: "hostilenetworks:snow_queen",
+    name: "Snow Queen",
+    sim_cost: 4096,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("minecraft:snowball", 32),
+        ("minecraft:packed_ice", 24),
+        ("twilightforest:snow_queen_trophy", 4),
+        ("twilightforest:triple_bow", 1),
+    ],
+};
+
+/// `twilightforest:lich` (gap 3 subset, 0.2.59), the twelfth model from the jar's
+/// `twilightforest/` subfolder (`data/hostilenetworks/data_models/twilightforest/lich.json`).
+/// Its `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; rows 0 and 3-6 are `twilightforest`
+/// items this world does not have (carried as data - the fabricator consumes the
+/// prediction and writes nothing, never a ghost item), while rows 1-2 are vanilla
+/// ender pearls and bone. The jar has no `name`, so the entity's description "Lich"
+/// is the name.
+pub const LICH: Model = Model {
+    id: "hostilenetworks:lich",
+    name: "Lich",
+    sim_cost: 1024,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("twilightforest:lich_trophy", 4),
+        ("minecraft:ender_pearl", 24),
+        ("minecraft:bone", 32),
+        ("twilightforest:lifedrain_scepter", 1),
+        ("twilightforest:fortification_scepter", 1),
+        ("twilightforest:zombie_scepter", 1),
+        ("twilightforest:twilight_scepter", 1),
+    ],
+};
+
+/// `twilightforest:hydra` (gap 3 subset, 0.2.60), the thirteenth model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/hydra.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; all three rows
+/// (`twilightforest:hydra_trophy`, `hydra_chop`, `fiery_blood`) are items this
+/// world does not have (carried as data - the fabricator consumes the prediction
+/// and writes nothing, never a ghost item). The jar has no `name`, so the
+/// entity's description "Hydra" is the name.
+pub const HYDRA: Model = Model {
+    id: "hostilenetworks:hydra",
+    name: "Hydra",
+    sim_cost: 2560,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("twilightforest:hydra_trophy", 4),
+        ("twilightforest:hydra_chop", 24),
+        ("twilightforest:fiery_blood", 16),
+    ],
+};
+
+/// `twilightforest:yeti` (gap 3 subset, 0.2.61), the fourteenth model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/yeti.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; the one row
+/// (`twilightforest:arctic_fur`) is an item this world does not have (the row is
+/// carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item). The jar has no `name`, so the entity's description "Yeti"
+/// is the name.
+pub const YETI: Model = Model {
+    id: "hostilenetworks:yeti",
+    name: "Yeti",
+    sim_cost: 1024,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("twilightforest:arctic_fur", 32)],
+};
+
+/// `twilightforest:raven` (gap 3 subset, 0.2.62), the fifteenth model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/raven.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; the one row
+/// (`twilightforest:raven_feather`) is an item this world does not have (the row is
+/// carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item). The jar has no `name`, so the entity's description "Raven"
+/// is the name.
+pub const RAVEN: Model = Model {
+    id: "hostilenetworks:raven",
+    name: "Raven",
+    sim_cost: 256,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("twilightforest:raven_feather", 16)],
+};
+
+/// `twilightforest:minotaur` (gap 3 subset, 0.2.63), the sixteenth model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/minotaur.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; both rows
+/// (`twilightforest:raw_meef`, `maze_map_focus`) are items this world does not have
+/// (carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item). The jar has no `name`, so the entity's description
+/// "Minotaur" is the name.
+pub const MINOTAUR: Model = Model {
+    id: "hostilenetworks:minotaur",
+    name: "Minotaur",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("twilightforest:raw_meef", 32),
+        ("twilightforest:maze_map_focus", 1),
+    ],
+};
+
+/// `twilightforest:naga` (gap 3 subset, 0.2.64), the seventeenth model from the jar's
+/// `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/naga.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; both rows
+/// (`twilightforest:naga_trophy`, `naga_scale`) are items this world does not have
+/// (carried as data - the fabricator consumes the prediction and writes nothing,
+/// never a ghost item). The jar has no `name`, so the entity's description
+/// "Naga" is the name.
+pub const NAGA: Model = Model {
+    id: "hostilenetworks:naga",
+    name: "Naga",
+    sim_cost: 1024,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[
+        ("twilightforest:naga_trophy", 4),
+        ("twilightforest:naga_scale", 16),
+    ],
+};
+
+/// `twilightforest:towerwood_borer` (gap 3 subset, 0.2.65), the eighteenth model from the
+/// jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/towerwood_borer.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; its one row
+/// (`twilightforest:borer_essence` x8) is an item this world does not have (carried
+/// as data - the fabricator consumes the prediction and writes nothing, never a
+/// ghost item). The jar has no `name`, so the entity's description "Towerwood
+/// Borer" is the name.
+pub const TOWERWOOD_BORER: Model = Model {
+    id: "hostilenetworks:towerwood_borer",
+    name: "Towerwood Borer",
+    sim_cost: 512,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("twilightforest:borer_essence", 8)],
+};
+
 /// Every model this slice knows.
 pub const MODELS: &[Model] = &[
-    ZOMBIE, SKELETON, CREEPER, SPIDER, DROWNED, PHANTOM, SLIME, COW, SQUID, PIG, BREEZE, CHICKEN,
-    COD, WITCH, GLOW_SQUID,
+    ZOMBIE,
+    SKELETON,
+    CREEPER,
+    SPIDER,
+    DROWNED,
+    PHANTOM,
+    SLIME,
+    COW,
+    SQUID,
+    PIG,
+    BREEZE,
+    CHICKEN,
+    COD,
+    WITCH,
+    GLOW_SQUID,
+    MOOSHROOM,
+    SNOW_GOLEM,
+    IRON_GOLEM,
+    EVOKER,
+    VINDICATOR,
+    POLAR_BEAR,
+    GUARDIAN,
+    ELDER_GUARDIAN,
+    RABBIT,
+    BLAZE,
+    MAGMA_CUBE,
+    GHAST,
+    SHULKER,
+    WITHER_SKELETON,
+    WITHER,
+    ENDERMAN,
+    ENDER_DRAGON,
+    WARDEN,
+    ZOMBIFIED_PIGLIN,
+    HOGLIN,
+    SHEEP,
+    COAL_ORE,
+    COPPER_ORE,
+    DIAMOND_ORE,
+    EMERALD_ORE,
+    GOLD_ORE,
+    IRON_ORE,
+    LAPIS_ORE,
+    NETHER_QUARTZ_ORE,
+    REDSTONE_ORE,
+    WRAITH,
+    FIRE_BEETLE,
+    KOBOLD,
+    REDCAP,
+    STABLE_ICE_CORE,
+    DEER,
+    DEATH_TOME,
+    SKELETON_DRUID,
+    CARMINITE_GOLEM,
+    HELMET_CRAB,
+    SNOW_QUEEN,
+    LICH,
+    HYDRA,
+    YETI,
+    RAVEN,
+    MINOTAUR,
+    NAGA,
+    TOWERWOOD_BORER,
 ];
 
 /// The model an id names, when the slice carries it.
@@ -1339,6 +2223,1109 @@ mod tests {
             Some(ItemCount::new("minecraft:glass_bottle", 16))
         );
         assert_eq!(fab_drop(witch, 6), None);
+    }
+
+    #[test]
+    fn the_snow_golem_model_carries_upstreams_table() {
+        let snow_golem = model("hostilenetworks:snow_golem").expect("snow_golem is carried");
+        assert_eq!(snow_golem.name, "Snow Golem");
+        assert_eq!(snow_golem.sim_cost, 64);
+        assert_eq!(snow_golem.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            snow_golem.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(snow_golem.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(snow_golem, 0),
+            Some(ItemCount::new("minecraft:snowball", 32))
+        );
+        assert_eq!(fab_drop(snow_golem, 1), None);
+    }
+
+    #[test]
+    fn the_iron_golem_model_carries_upstreams_table() {
+        let iron_golem = model("hostilenetworks:iron_golem").expect("iron_golem is carried");
+        assert_eq!(iron_golem.name, "Iron Golem");
+        assert_eq!(iron_golem.sim_cost, 1024);
+        assert_eq!(iron_golem.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            iron_golem.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(iron_golem.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(iron_golem, 0),
+            Some(ItemCount::new("minecraft:iron_ingot", 32))
+        );
+        assert_eq!(
+            fab_drop(iron_golem, 1),
+            Some(ItemCount::new("minecraft:poppy", 24))
+        );
+        assert_eq!(fab_drop(iron_golem, 2), None);
+    }
+
+    #[test]
+    fn the_evoker_model_carries_upstreams_table() {
+        let evoker = model("hostilenetworks:evoker").expect("evoker is carried");
+        assert_eq!(evoker.name, "Evoker");
+        assert_eq!(evoker.sim_cost, 1024);
+        assert_eq!(evoker.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(evoker.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(evoker.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(evoker, 0),
+            Some(ItemCount::new("minecraft:totem_of_undying", 2))
+        );
+        assert_eq!(
+            fab_drop(evoker, 1),
+            Some(ItemCount::new("minecraft:emerald", 16))
+        );
+        assert_eq!(fab_drop(evoker, 2), None);
+    }
+
+    #[test]
+    fn the_vindicator_model_carries_upstreams_table() {
+        let vindicator = model("hostilenetworks:vindicator").expect("vindicator is carried");
+        assert_eq!(vindicator.name, "Vindicator");
+        assert_eq!(vindicator.sim_cost, 512);
+        assert_eq!(vindicator.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            vindicator.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(vindicator.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(vindicator, 0),
+            Some(ItemCount::new("minecraft:emerald", 8))
+        );
+        assert_eq!(
+            fab_drop(vindicator, 1),
+            Some(ItemCount::new("minecraft:iron_axe", 1))
+        );
+        assert_eq!(fab_drop(vindicator, 2), None);
+    }
+
+    #[test]
+    fn the_polar_bear_model_carries_upstreams_table() {
+        let polar_bear = model("hostilenetworks:polar_bear").expect("polar_bear is carried");
+        assert_eq!(polar_bear.name, "Polar Bear");
+        assert_eq!(polar_bear.sim_cost, 64);
+        assert_eq!(polar_bear.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            polar_bear.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(polar_bear.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(polar_bear, 0),
+            Some(ItemCount::new("minecraft:cod", 32))
+        );
+        assert_eq!(
+            fab_drop(polar_bear, 1),
+            Some(ItemCount::new("minecraft:salmon", 8))
+        );
+        assert_eq!(fab_drop(polar_bear, 2), None);
+    }
+
+    #[test]
+    fn the_guardian_model_carries_upstreams_table() {
+        let guardian = model("hostilenetworks:guardian").expect("guardian is carried");
+        assert_eq!(guardian.name, "Guardian");
+        assert_eq!(guardian.sim_cost, 256);
+        assert_eq!(guardian.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            guardian.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(guardian.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(guardian, 0),
+            Some(ItemCount::new("minecraft:cod", 24))
+        );
+        assert_eq!(
+            fab_drop(guardian, 1),
+            Some(ItemCount::new("minecraft:prismarine_crystals", 16))
+        );
+        assert_eq!(fab_drop(guardian, 2), None);
+    }
+
+    #[test]
+    fn the_elder_guardian_model_carries_upstreams_table() {
+        let elder_guardian =
+            model("hostilenetworks:elder_guardian").expect("elder_guardian is carried");
+        assert_eq!(elder_guardian.name, "Elder Guardian");
+        assert_eq!(elder_guardian.sim_cost, 1024);
+        assert_eq!(elder_guardian.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            elder_guardian.base_drop.id,
+            "hostilenetworks:overworld_prediction"
+        );
+        assert_eq!(elder_guardian.fab_drops.len(), 7);
+        assert_eq!(
+            fab_drop(elder_guardian, 0),
+            Some(ItemCount::new("minecraft:cod", 16))
+        );
+        assert_eq!(
+            fab_drop(elder_guardian, 1),
+            Some(ItemCount::new("minecraft:salmon", 2))
+        );
+        assert_eq!(
+            fab_drop(elder_guardian, 2),
+            Some(ItemCount::new("minecraft:pufferfish", 2))
+        );
+        assert_eq!(
+            fab_drop(elder_guardian, 3),
+            Some(ItemCount::new("minecraft:tropical_fish", 2))
+        );
+        assert_eq!(
+            fab_drop(elder_guardian, 4),
+            Some(ItemCount::new("minecraft:prismarine_crystals", 8))
+        );
+        assert_eq!(
+            fab_drop(elder_guardian, 5),
+            Some(ItemCount::new("minecraft:prismarine_shard", 24))
+        );
+        assert_eq!(
+            fab_drop(elder_guardian, 6),
+            Some(ItemCount::new("minecraft:wet_sponge", 32))
+        );
+        assert_eq!(fab_drop(elder_guardian, 7), None);
+    }
+
+    #[test]
+    fn the_rabbit_model_carries_upstreams_table() {
+        let rabbit = model("hostilenetworks:rabbit").expect("rabbit is carried");
+        assert_eq!(rabbit.name, "Rabbit");
+        assert_eq!(rabbit.sim_cost, 64);
+        assert_eq!(rabbit.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(rabbit.base_drop.id, "hostilenetworks:overworld_prediction");
+        assert_eq!(rabbit.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(rabbit, 0),
+            Some(ItemCount::new("minecraft:rabbit_hide", 32))
+        );
+        assert_eq!(
+            fab_drop(rabbit, 1),
+            Some(ItemCount::new("minecraft:rabbit", 32))
+        );
+        assert_eq!(
+            fab_drop(rabbit, 2),
+            Some(ItemCount::new("minecraft:rabbit_foot", 8))
+        );
+        assert_eq!(fab_drop(rabbit, 3), None);
+    }
+
+    #[test]
+    fn the_blaze_model_carries_upstreams_table() {
+        let blaze = model("hostilenetworks:blaze").expect("blaze is carried");
+        assert_eq!(blaze.name, "Blaze");
+        assert_eq!(blaze.sim_cost, 256);
+        assert_eq!(blaze.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            blaze.base_drop,
+            ItemCount::new("hostilenetworks:nether_prediction", 1)
+        );
+        assert_eq!(blaze.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(blaze, 0),
+            Some(ItemCount::new("minecraft:blaze_rod", 16))
+        );
+        assert_eq!(fab_drop(blaze, 1), None);
+    }
+
+    #[test]
+    fn the_magma_cube_model_carries_upstreams_table() {
+        let magma_cube = model("hostilenetworks:magma_cube").expect("magma_cube is carried");
+        assert_eq!(magma_cube.name, "Magma Cube");
+        assert_eq!(magma_cube.sim_cost, 256);
+        assert_eq!(magma_cube.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            magma_cube.base_drop,
+            ItemCount::new("hostilenetworks:nether_prediction", 1)
+        );
+        assert_eq!(magma_cube.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(magma_cube, 0),
+            Some(ItemCount::new("minecraft:magma_cream", 32))
+        );
+        assert_eq!(fab_drop(magma_cube, 1), None);
+    }
+
+    #[test]
+    fn the_ghast_model_carries_upstreams_table() {
+        let ghast = model("hostilenetworks:ghast").expect("ghast is carried");
+        assert_eq!(ghast.name, "Ghast");
+        assert_eq!(ghast.sim_cost, 256);
+        assert_eq!(ghast.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            ghast.base_drop,
+            ItemCount::new("hostilenetworks:nether_prediction", 1)
+        );
+        assert_eq!(ghast.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(ghast, 0),
+            Some(ItemCount::new("minecraft:ghast_tear", 16))
+        );
+        assert_eq!(
+            fab_drop(ghast, 1),
+            Some(ItemCount::new("minecraft:gunpowder", 32))
+        );
+        assert_eq!(fab_drop(ghast, 2), None);
+    }
+
+    #[test]
+    fn the_shulker_model_carries_upstreams_table() {
+        let shulker = model("hostilenetworks:shulker").expect("shulker is carried");
+        assert_eq!(shulker.name, "Shulker");
+        assert_eq!(shulker.sim_cost, 512);
+        assert_eq!(shulker.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            shulker.base_drop,
+            ItemCount::new("hostilenetworks:end_prediction", 1)
+        );
+        assert_eq!(shulker.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(shulker, 0),
+            Some(ItemCount::new("minecraft:shulker_shell", 8))
+        );
+        assert_eq!(
+            fab_drop(shulker, 1),
+            Some(ItemCount::new("minecraft:end_rod", 4))
+        );
+        assert_eq!(fab_drop(shulker, 2), None);
+    }
+
+    #[test]
+    fn the_wither_skeleton_model_carries_upstreams_table() {
+        let wither_skeleton =
+            model("hostilenetworks:wither_skeleton").expect("wither_skeleton is carried");
+        assert_eq!(wither_skeleton.name, "Wither Skeleton");
+        assert_eq!(wither_skeleton.sim_cost, 768);
+        assert_eq!(wither_skeleton.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            wither_skeleton.base_drop,
+            ItemCount::new("hostilenetworks:nether_prediction", 1)
+        );
+        assert_eq!(wither_skeleton.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(wither_skeleton, 0),
+            Some(ItemCount::new("minecraft:bone", 24))
+        );
+        assert_eq!(
+            fab_drop(wither_skeleton, 1),
+            Some(ItemCount::new("minecraft:coal", 32))
+        );
+        assert_eq!(
+            fab_drop(wither_skeleton, 2),
+            Some(ItemCount::new("minecraft:wither_skeleton_skull", 3))
+        );
+        assert_eq!(fab_drop(wither_skeleton, 3), None);
+    }
+
+    #[test]
+    fn the_wither_model_carries_upstreams_table() {
+        let wither = model("hostilenetworks:wither").expect("wither is carried");
+        assert_eq!(wither.name, "Wither");
+        assert_eq!(wither.sim_cost, 2560);
+        assert_eq!(wither.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            wither.base_drop,
+            ItemCount::new("hostilenetworks:end_prediction", 1)
+        );
+        assert_eq!(wither.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(wither, 0),
+            Some(ItemCount::new("minecraft:nether_star", 1))
+        );
+        assert_eq!(fab_drop(wither, 1), None);
+    }
+
+    #[test]
+    fn the_enderman_model_carries_upstreams_table() {
+        let enderman = model("hostilenetworks:enderman").expect("enderman is carried");
+        assert_eq!(enderman.name, "Enderman");
+        assert_eq!(enderman.sim_cost, 512);
+        assert_eq!(enderman.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            enderman.base_drop,
+            ItemCount::new("hostilenetworks:end_prediction", 1)
+        );
+        assert_eq!(enderman.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(enderman, 0),
+            Some(ItemCount::new("minecraft:ender_pearl", 16))
+        );
+        assert_eq!(
+            fab_drop(enderman, 1),
+            Some(ItemCount::new("minecraft:end_crystal", 1))
+        );
+        assert_eq!(fab_drop(enderman, 2), None);
+    }
+
+    #[test]
+    fn the_ender_dragon_model_carries_upstreams_table() {
+        let ender_dragon = model("hostilenetworks:ender_dragon").expect("ender_dragon is carried");
+        assert_eq!(ender_dragon.name, "Ender Dragon");
+        assert_eq!(ender_dragon.sim_cost, 4096);
+        assert_eq!(ender_dragon.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            ender_dragon.base_drop,
+            ItemCount::new("hostilenetworks:end_prediction", 1)
+        );
+        assert_eq!(ender_dragon.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(ender_dragon, 0),
+            Some(ItemCount::new("minecraft:dragon_breath", 16))
+        );
+        assert_eq!(
+            fab_drop(ender_dragon, 1),
+            Some(ItemCount::new("minecraft:dragon_egg", 1))
+        );
+        assert_eq!(fab_drop(ender_dragon, 2), None);
+    }
+
+    #[test]
+    fn the_warden_model_carries_upstreams_table() {
+        let warden = model("hostilenetworks:warden").expect("warden is carried");
+        assert_eq!(warden.name, "Warden");
+        assert_eq!(warden.sim_cost, 2560);
+        assert_eq!(warden.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            warden.base_drop,
+            ItemCount::new("hostilenetworks:end_prediction", 1)
+        );
+        assert_eq!(warden.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(warden, 0),
+            Some(ItemCount::new("minecraft:echo_shard", 2))
+        );
+        assert_eq!(
+            fab_drop(warden, 1),
+            Some(ItemCount::new("minecraft:sculk_catalyst", 4))
+        );
+        assert_eq!(fab_drop(warden, 2), None);
+    }
+
+    #[test]
+    fn the_zombified_piglin_model_carries_upstreams_table() {
+        let zombified_piglin =
+            model("hostilenetworks:zombified_piglin").expect("zombified_piglin is carried");
+        assert_eq!(zombified_piglin.name, "Zombified Piglin");
+        assert_eq!(zombified_piglin.sim_cost, 256);
+        assert_eq!(zombified_piglin.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            zombified_piglin.base_drop,
+            ItemCount::new("hostilenetworks:nether_prediction", 1)
+        );
+        assert_eq!(zombified_piglin.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(zombified_piglin, 0),
+            Some(ItemCount::new("minecraft:rotten_flesh", 64))
+        );
+        assert_eq!(
+            fab_drop(zombified_piglin, 1),
+            Some(ItemCount::new("minecraft:gold_ingot", 8))
+        );
+        assert_eq!(fab_drop(zombified_piglin, 2), None);
+    }
+
+    #[test]
+    fn the_hoglin_model_carries_upstreams_table() {
+        let hoglin = model("hostilenetworks:hoglin").expect("hoglin is carried");
+        assert_eq!(hoglin.name, "Hoglin");
+        assert_eq!(hoglin.sim_cost, 256);
+        assert_eq!(hoglin.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            hoglin.base_drop,
+            ItemCount::new("hostilenetworks:nether_prediction", 1)
+        );
+        assert_eq!(hoglin.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(hoglin, 0),
+            Some(ItemCount::new("minecraft:porkchop", 32))
+        );
+        assert_eq!(
+            fab_drop(hoglin, 1),
+            Some(ItemCount::new("minecraft:leather", 16))
+        );
+        assert_eq!(fab_drop(hoglin, 2), None);
+    }
+
+    #[test]
+    fn the_sheep_model_carries_upstreams_table() {
+        let sheep = model("hostilenetworks:sheep").expect("sheep is carried");
+        assert_eq!(sheep.name, "Sheep");
+        assert_eq!(sheep.sim_cost, 64);
+        assert_eq!(sheep.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            sheep.base_drop,
+            ItemCount::new("hostilenetworks:overworld_prediction", 1)
+        );
+        assert_eq!(sheep.fab_drops.len(), 17);
+        // The jar's table order: the sixteen dyed wools, then mutton. The
+        // potionsmaster:bezoar row is optional upstream and is not carried.
+        let rows = [
+            "minecraft:white_wool",
+            "minecraft:orange_wool",
+            "minecraft:magenta_wool",
+            "minecraft:light_blue_wool",
+            "minecraft:yellow_wool",
+            "minecraft:lime_wool",
+            "minecraft:pink_wool",
+            "minecraft:gray_wool",
+            "minecraft:light_gray_wool",
+            "minecraft:cyan_wool",
+            "minecraft:purple_wool",
+            "minecraft:blue_wool",
+            "minecraft:brown_wool",
+            "minecraft:green_wool",
+            "minecraft:red_wool",
+            "minecraft:black_wool",
+            "minecraft:mutton",
+        ];
+        for (row, id) in rows.iter().enumerate() {
+            assert_eq!(fab_drop(sheep, row as i32), Some(ItemCount::new(id, 32)));
+        }
+        assert_eq!(fab_drop(sheep, 17), None);
+    }
+
+    #[test]
+    fn the_coal_ore_model_carries_upstreams_table() {
+        let coal_ore = model("hostilenetworks:coal_ore").expect("coal_ore is carried");
+        assert_eq!(coal_ore.name, "Coal Ore");
+        assert_eq!(coal_ore.sim_cost, 256);
+        assert_eq!(coal_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            coal_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(coal_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(coal_ore, 0),
+            Some(ItemCount::new("minecraft:coal", 16))
+        );
+        assert_eq!(fab_drop(coal_ore, 1), None);
+    }
+
+    #[test]
+    fn the_copper_ore_model_carries_upstreams_table() {
+        let copper_ore = model("hostilenetworks:copper_ore").expect("copper_ore is carried");
+        assert_eq!(copper_ore.name, "Copper Ore");
+        assert_eq!(copper_ore.sim_cost, 256);
+        assert_eq!(copper_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            copper_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(copper_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(copper_ore, 0),
+            Some(ItemCount::new("minecraft:raw_copper", 16))
+        );
+        assert_eq!(fab_drop(copper_ore, 1), None);
+    }
+
+    #[test]
+    fn the_diamond_ore_model_carries_upstreams_table() {
+        let diamond_ore = model("hostilenetworks:diamond_ore").expect("diamond_ore is carried");
+        assert_eq!(diamond_ore.name, "Diamond Ore");
+        assert_eq!(diamond_ore.sim_cost, 256);
+        assert_eq!(diamond_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            diamond_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(diamond_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(diamond_ore, 0),
+            Some(ItemCount::new("minecraft:diamond", 6))
+        );
+        assert_eq!(fab_drop(diamond_ore, 1), None);
+    }
+
+    #[test]
+    fn the_emerald_ore_model_carries_upstreams_table() {
+        let emerald_ore = model("hostilenetworks:emerald_ore").expect("emerald_ore is carried");
+        assert_eq!(emerald_ore.name, "Emerald Ore");
+        assert_eq!(emerald_ore.sim_cost, 256);
+        assert_eq!(emerald_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            emerald_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(emerald_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(emerald_ore, 0),
+            Some(ItemCount::new("minecraft:emerald", 6))
+        );
+        assert_eq!(fab_drop(emerald_ore, 1), None);
+    }
+
+    #[test]
+    fn the_gold_ore_model_carries_upstreams_table() {
+        let gold_ore = model("hostilenetworks:gold_ore").expect("gold_ore is carried");
+        assert_eq!(gold_ore.name, "Gold Ore");
+        assert_eq!(gold_ore.sim_cost, 256);
+        assert_eq!(gold_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            gold_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(gold_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(gold_ore, 0),
+            Some(ItemCount::new("minecraft:raw_gold", 12))
+        );
+        assert_eq!(fab_drop(gold_ore, 1), None);
+    }
+
+    #[test]
+    fn the_iron_ore_model_carries_upstreams_table() {
+        let iron_ore = model("hostilenetworks:iron_ore").expect("iron_ore is carried");
+        assert_eq!(iron_ore.name, "Iron Ore");
+        assert_eq!(iron_ore.sim_cost, 256);
+        assert_eq!(iron_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            iron_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(iron_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(iron_ore, 0),
+            Some(ItemCount::new("minecraft:raw_iron", 12))
+        );
+        assert_eq!(fab_drop(iron_ore, 1), None);
+    }
+
+    #[test]
+    fn the_lapis_ore_model_carries_upstreams_table() {
+        let lapis_ore = model("hostilenetworks:lapis_ore").expect("lapis_ore is carried");
+        assert_eq!(lapis_ore.name, "Lapis Ore");
+        assert_eq!(lapis_ore.sim_cost, 256);
+        assert_eq!(lapis_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            lapis_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(lapis_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(lapis_ore, 0),
+            Some(ItemCount::new("minecraft:lapis_lazuli", 16))
+        );
+        assert_eq!(fab_drop(lapis_ore, 1), None);
+    }
+
+    #[test]
+    fn the_nether_quartz_ore_model_carries_upstreams_table() {
+        let nether_quartz_ore =
+            model("hostilenetworks:nether_quartz_ore").expect("nether_quartz_ore is carried");
+        assert_eq!(nether_quartz_ore.name, "Nether Quartz Ore");
+        assert_eq!(nether_quartz_ore.sim_cost, 256);
+        assert_eq!(nether_quartz_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            nether_quartz_ore.base_drop,
+            ItemCount::new("minecraft:netherrack", 1)
+        );
+        assert_eq!(nether_quartz_ore.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(nether_quartz_ore, 0),
+            Some(ItemCount::new("minecraft:quartz", 12))
+        );
+        assert_eq!(fab_drop(nether_quartz_ore, 1), None);
+    }
+
+    #[test]
+    fn the_redstone_ore_model_carries_upstreams_table() {
+        let redstone_ore = model("hostilenetworks:redstone_ore").expect("redstone_ore is carried");
+        assert_eq!(redstone_ore.name, "Redstone Ore");
+        assert_eq!(redstone_ore.sim_cost, 256);
+        assert_eq!(redstone_ore.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            redstone_ore.base_drop,
+            ItemCount::new("minecraft:cobblestone", 1)
+        );
+        assert_eq!(redstone_ore.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(redstone_ore, 0),
+            Some(ItemCount::new("minecraft:redstone", 16))
+        );
+        assert_eq!(
+            fab_drop(redstone_ore, 1),
+            Some(ItemCount::new("minecraft:repeater", 4))
+        );
+        assert_eq!(
+            fab_drop(redstone_ore, 2),
+            Some(ItemCount::new("minecraft:comparator", 4))
+        );
+        assert_eq!(fab_drop(redstone_ore, 3), None);
+    }
+
+    #[test]
+    fn the_wraith_model_carries_upstreams_table() {
+        let wraith = model("hostilenetworks:wraith").expect("wraith is carried");
+        assert_eq!(wraith.name, "Wraith");
+        assert_eq!(wraith.sim_cost, 512);
+        assert_eq!(wraith.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            wraith.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        assert_eq!(wraith.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(wraith, 0),
+            Some(ItemCount::new("minecraft:glowstone_dust", 32))
+        );
+        assert_eq!(fab_drop(wraith, 1), None);
+    }
+
+    #[test]
+    fn the_fire_beetle_model_carries_upstreams_table() {
+        let fire_beetle = model("hostilenetworks:fire_beetle").expect("fire_beetle is carried");
+        assert_eq!(fire_beetle.name, "Fire Beetle");
+        assert_eq!(fire_beetle.sim_cost, 512);
+        assert_eq!(fire_beetle.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            fire_beetle.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        assert_eq!(fire_beetle.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(fire_beetle, 0),
+            Some(ItemCount::new("minecraft:gunpowder", 32))
+        );
+        assert_eq!(fab_drop(fire_beetle, 1), None);
+    }
+
+    #[test]
+    fn the_kobold_model_carries_upstreams_table() {
+        let kobold = model("hostilenetworks:kobold").expect("kobold is carried");
+        assert_eq!(kobold.name, "Kobold");
+        assert_eq!(kobold.sim_cost, 512);
+        assert_eq!(kobold.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            kobold.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        assert_eq!(kobold.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(kobold, 0),
+            Some(ItemCount::new("minecraft:wheat", 32))
+        );
+        assert_eq!(
+            fab_drop(kobold, 1),
+            Some(ItemCount::new("minecraft:gold_nugget", 16))
+        );
+        assert_eq!(
+            fab_drop(kobold, 2),
+            Some(ItemCount::new("minecraft:candle", 8))
+        );
+        assert_eq!(fab_drop(kobold, 3), None);
+    }
+
+    #[test]
+    fn the_redcap_model_carries_upstreams_table() {
+        let redcap = model("hostilenetworks:redcap").expect("redcap is carried");
+        assert_eq!(redcap.name, "Redcap");
+        assert_eq!(redcap.sim_cost, 512);
+        assert_eq!(redcap.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            redcap.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        assert_eq!(redcap.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(redcap, 0),
+            Some(ItemCount::new("minecraft:coal", 32))
+        );
+        assert_eq!(
+            fab_drop(redcap, 1),
+            Some(ItemCount::new("minecraft:iron_pickaxe", 1))
+        );
+        assert_eq!(fab_drop(redcap, 2), None);
+    }
+
+    #[test]
+    fn the_stable_ice_core_model_carries_upstreams_table() {
+        let stable_ice_core =
+            model("hostilenetworks:stable_ice_core").expect("stable_ice_core is carried");
+        assert_eq!(stable_ice_core.name, "Twilight Ice Elemental");
+        assert_eq!(stable_ice_core.sim_cost, 256);
+        assert_eq!(stable_ice_core.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            stable_ice_core.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        assert_eq!(stable_ice_core.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(stable_ice_core, 0),
+            Some(ItemCount::new("minecraft:snowball", 32))
+        );
+        assert_eq!(
+            fab_drop(stable_ice_core, 1),
+            Some(ItemCount::new("minecraft:ice", 8))
+        );
+        assert_eq!(fab_drop(stable_ice_core, 2), None);
+    }
+
+    #[test]
+    fn the_deer_model_carries_upstreams_table() {
+        let deer = model("hostilenetworks:deer").expect("deer is carried");
+        assert_eq!(deer.name, "Deer");
+        assert_eq!(deer.sim_cost, 128);
+        assert_eq!(deer.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            deer.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // The jar's row 0 is `twilightforest:raw_venison` (not in this world) and row 1
+        // is vanilla leather; the three optional rows are excluded, so two remain.
+        assert_eq!(deer.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(deer, 0),
+            Some(ItemCount::new("twilightforest:raw_venison", 32))
+        );
+        assert_eq!(
+            fab_drop(deer, 1),
+            Some(ItemCount::new("minecraft:leather", 24))
+        );
+        assert_eq!(fab_drop(deer, 2), None);
+    }
+
+    #[test]
+    fn the_death_tome_model_carries_upstreams_table() {
+        let death_tome = model("hostilenetworks:death_tome").expect("death_tome is carried");
+        assert_eq!(death_tome.name, "Death Tome");
+        assert_eq!(death_tome.sim_cost, 256);
+        assert_eq!(death_tome.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            death_tome.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Rows 0-2 are vanilla (paper, book, writable book); row 3 is
+        // `twilightforest:magic_map_focus`, not an item in this world: the row is
+        // carried as data and the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(death_tome.fab_drops.len(), 4);
+        assert_eq!(
+            fab_drop(death_tome, 0),
+            Some(ItemCount::new("minecraft:paper", 32))
+        );
+        assert_eq!(
+            fab_drop(death_tome, 1),
+            Some(ItemCount::new("minecraft:book", 16))
+        );
+        assert_eq!(
+            fab_drop(death_tome, 2),
+            Some(ItemCount::new("minecraft:writable_book", 4))
+        );
+        assert_eq!(
+            fab_drop(death_tome, 3),
+            Some(ItemCount::new("twilightforest:magic_map_focus", 1))
+        );
+        assert_eq!(fab_drop(death_tome, 4), None);
+    }
+
+    #[test]
+    fn the_skeleton_druid_model_carries_upstreams_table() {
+        let skeleton_druid =
+            model("hostilenetworks:skeleton_druid").expect("skeleton_druid is carried");
+        assert_eq!(skeleton_druid.name, "Skeleton Druid");
+        assert_eq!(skeleton_druid.sim_cost, 512);
+        assert_eq!(skeleton_druid.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            skeleton_druid.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Row 0 is `twilightforest:torchberries`, not an item in this world: the row is
+        // carried as data and the fabricator consumes the prediction writing nothing,
+        // never a ghost item. Rows 1-2 are vanilla bone and skeleton skull; the
+        // optional `reliquary:rib_bone` is excluded.
+        assert_eq!(skeleton_druid.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(skeleton_druid, 0),
+            Some(ItemCount::new("twilightforest:torchberries", 32))
+        );
+        assert_eq!(
+            fab_drop(skeleton_druid, 1),
+            Some(ItemCount::new("minecraft:bone", 32))
+        );
+        assert_eq!(
+            fab_drop(skeleton_druid, 2),
+            Some(ItemCount::new("minecraft:skeleton_skull", 4))
+        );
+        assert_eq!(fab_drop(skeleton_druid, 3), None);
+    }
+
+    #[test]
+    fn the_carminite_golem_model_carries_upstreams_table() {
+        let carminite_golem =
+            model("hostilenetworks:carminite_golem").expect("carminite_golem is carried");
+        assert_eq!(carminite_golem.name, "Carminite Golem");
+        assert_eq!(carminite_golem.sim_cost, 512);
+        assert_eq!(carminite_golem.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            carminite_golem.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Row 0 is `twilightforest:towerwood`, not an item in this world: the row is
+        // carried as data and the fabricator consumes the prediction writing nothing,
+        // never a ghost item. Row 1 is a vanilla iron ingot.
+        assert_eq!(carminite_golem.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(carminite_golem, 0),
+            Some(ItemCount::new("twilightforest:towerwood", 32))
+        );
+        assert_eq!(
+            fab_drop(carminite_golem, 1),
+            Some(ItemCount::new("minecraft:iron_ingot", 16))
+        );
+        assert_eq!(fab_drop(carminite_golem, 2), None);
+    }
+
+    #[test]
+    fn the_helmet_crab_model_carries_upstreams_table() {
+        let helmet_crab = model("hostilenetworks:helmet_crab").expect("helmet_crab is carried");
+        assert_eq!(helmet_crab.name, "Helmet Crab");
+        assert_eq!(helmet_crab.sim_cost, 512);
+        assert_eq!(helmet_crab.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            helmet_crab.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Row 0 is `twilightforest:armor_shard`, not an item in this world: the row is
+        // carried as data and the fabricator consumes the prediction writing nothing,
+        // never a ghost item. Row 1 is vanilla cod.
+        assert_eq!(helmet_crab.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(helmet_crab, 0),
+            Some(ItemCount::new("twilightforest:armor_shard", 8))
+        );
+        assert_eq!(
+            fab_drop(helmet_crab, 1),
+            Some(ItemCount::new("minecraft:cod", 24))
+        );
+        assert_eq!(fab_drop(helmet_crab, 2), None);
+    }
+
+    #[test]
+    fn the_snow_queen_model_carries_upstreams_table() {
+        let snow_queen = model("hostilenetworks:snow_queen").expect("snow_queen is carried");
+        assert_eq!(snow_queen.name, "Snow Queen");
+        assert_eq!(snow_queen.sim_cost, 4096);
+        assert_eq!(snow_queen.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            snow_queen.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Rows 2-3 are `twilightforest` items this world does not have: carried as
+        // data, the fabricator consumes the prediction writing nothing, never a
+        // ghost item. Rows 0-1 are vanilla snowball and packed ice.
+        assert_eq!(snow_queen.fab_drops.len(), 4);
+        assert_eq!(
+            fab_drop(snow_queen, 0),
+            Some(ItemCount::new("minecraft:snowball", 32))
+        );
+        assert_eq!(
+            fab_drop(snow_queen, 1),
+            Some(ItemCount::new("minecraft:packed_ice", 24))
+        );
+        assert_eq!(
+            fab_drop(snow_queen, 2),
+            Some(ItemCount::new("twilightforest:snow_queen_trophy", 4))
+        );
+        assert_eq!(
+            fab_drop(snow_queen, 3),
+            Some(ItemCount::new("twilightforest:triple_bow", 1))
+        );
+        assert_eq!(fab_drop(snow_queen, 4), None);
+    }
+
+    #[test]
+    fn the_lich_model_carries_upstreams_table() {
+        let lich = model("hostilenetworks:lich").expect("lich is carried");
+        assert_eq!(lich.name, "Lich");
+        assert_eq!(lich.sim_cost, 1024);
+        assert_eq!(lich.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            lich.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Rows 0 and 3-6 are `twilightforest` items this world does not have: carried
+        // as data, the fabricator consumes the prediction writing nothing, never a
+        // ghost item. Rows 1-2 are vanilla ender pearl and bone.
+        assert_eq!(lich.fab_drops.len(), 7);
+        assert_eq!(
+            fab_drop(lich, 0),
+            Some(ItemCount::new("twilightforest:lich_trophy", 4))
+        );
+        assert_eq!(
+            fab_drop(lich, 1),
+            Some(ItemCount::new("minecraft:ender_pearl", 24))
+        );
+        assert_eq!(
+            fab_drop(lich, 2),
+            Some(ItemCount::new("minecraft:bone", 32))
+        );
+        assert_eq!(
+            fab_drop(lich, 3),
+            Some(ItemCount::new("twilightforest:lifedrain_scepter", 1))
+        );
+        assert_eq!(
+            fab_drop(lich, 4),
+            Some(ItemCount::new("twilightforest:fortification_scepter", 1))
+        );
+        assert_eq!(
+            fab_drop(lich, 5),
+            Some(ItemCount::new("twilightforest:zombie_scepter", 1))
+        );
+        assert_eq!(
+            fab_drop(lich, 6),
+            Some(ItemCount::new("twilightforest:twilight_scepter", 1))
+        );
+        assert_eq!(fab_drop(lich, 7), None);
+    }
+
+    #[test]
+    fn the_hydra_model_carries_upstreams_table() {
+        let hydra = model("hostilenetworks:hydra").expect("hydra is carried");
+        assert_eq!(hydra.name, "Hydra");
+        assert_eq!(hydra.sim_cost, 2560);
+        assert_eq!(hydra.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            hydra.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // All three rows are `twilightforest` items this world does not have:
+        // carried as data, the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(hydra.fab_drops.len(), 3);
+        assert_eq!(
+            fab_drop(hydra, 0),
+            Some(ItemCount::new("twilightforest:hydra_trophy", 4))
+        );
+        assert_eq!(
+            fab_drop(hydra, 1),
+            Some(ItemCount::new("twilightforest:hydra_chop", 24))
+        );
+        assert_eq!(
+            fab_drop(hydra, 2),
+            Some(ItemCount::new("twilightforest:fiery_blood", 16))
+        );
+        assert_eq!(fab_drop(hydra, 3), None);
+    }
+
+    #[test]
+    fn the_yeti_model_carries_upstreams_table() {
+        let yeti = model("hostilenetworks:yeti").expect("yeti is carried");
+        assert_eq!(yeti.name, "Yeti");
+        assert_eq!(yeti.sim_cost, 1024);
+        assert_eq!(yeti.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            yeti.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // The one row is a `twilightforest` item this world does not have:
+        // carried as data, the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(yeti.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(yeti, 0),
+            Some(ItemCount::new("twilightforest:arctic_fur", 32))
+        );
+        assert_eq!(fab_drop(yeti, 1), None);
+    }
+
+    #[test]
+    fn the_raven_model_carries_upstreams_table() {
+        let raven = model("hostilenetworks:raven").expect("raven is carried");
+        assert_eq!(raven.name, "Raven");
+        assert_eq!(raven.sim_cost, 256);
+        assert_eq!(raven.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            raven.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // The one row is a `twilightforest` item this world does not have:
+        // carried as data, the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(raven.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(raven, 0),
+            Some(ItemCount::new("twilightforest:raven_feather", 16))
+        );
+        assert_eq!(fab_drop(raven, 1), None);
+    }
+
+    #[test]
+    fn the_minotaur_model_carries_upstreams_table() {
+        let minotaur = model("hostilenetworks:minotaur").expect("minotaur is carried");
+        assert_eq!(minotaur.name, "Minotaur");
+        assert_eq!(minotaur.sim_cost, 512);
+        assert_eq!(minotaur.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            minotaur.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Both rows are `twilightforest` items this world does not have:
+        // carried as data, the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(minotaur.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(minotaur, 0),
+            Some(ItemCount::new("twilightforest:raw_meef", 32))
+        );
+        assert_eq!(
+            fab_drop(minotaur, 1),
+            Some(ItemCount::new("twilightforest:maze_map_focus", 1))
+        );
+        assert_eq!(fab_drop(minotaur, 2), None);
+    }
+
+    #[test]
+    fn the_naga_model_carries_upstreams_table() {
+        let naga = model("hostilenetworks:naga").expect("naga is carried");
+        assert_eq!(naga.name, "Naga");
+        assert_eq!(naga.sim_cost, 1024);
+        assert_eq!(naga.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            naga.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // Both rows are `twilightforest` items this world does not have:
+        // carried as data, the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(naga.fab_drops.len(), 2);
+        assert_eq!(
+            fab_drop(naga, 0),
+            Some(ItemCount::new("twilightforest:naga_trophy", 4))
+        );
+        assert_eq!(
+            fab_drop(naga, 1),
+            Some(ItemCount::new("twilightforest:naga_scale", 16))
+        );
+        assert_eq!(fab_drop(naga, 2), None);
+    }
+
+    #[test]
+    fn the_towerwood_borer_model_carries_upstreams_table() {
+        let borer = model("hostilenetworks:towerwood_borer").expect("towerwood_borer is carried");
+        assert_eq!(borer.name, "Towerwood Borer");
+        assert_eq!(borer.sim_cost, 512);
+        assert_eq!(borer.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            borer.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // The one row is a `twilightforest` item this world does not have:
+        // carried as data, the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(borer.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(borer, 0),
+            Some(ItemCount::new("twilightforest:borer_essence", 8))
+        );
+        assert_eq!(fab_drop(borer, 1), None);
     }
 
     #[test]

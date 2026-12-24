@@ -210,12 +210,36 @@ fn new_stack(host: &dyn Host, id: &str, count: u32) -> Option<ItemStack> {
     ItemStack::new(key, count)
 }
 
+/// The pin's max stack size for `id` (`minecraft:max_stack_size`), the rule a
+/// container write is validated against; `MAX_STACK` when the item is unknown.
+fn max_stack(host: &dyn Host, id: &str) -> u32 {
+    Identifier::parse(id)
+        .ok()
+        .and_then(|id| host.item_key(&id))
+        .and_then(|key| host.max_stack_size(key))
+        .unwrap_or(MAX_STACK)
+        .max(1)
+}
+
+/// Room in `slot` for more of item `id`, capped by the item's own max stack
+/// size: a fabricator row may name more than one stack of an item (snowball
+/// x32, max 16), and the pin refuses a stack over the item's limit.
+fn room_for(host: &dyn Host, slot: Option<&ItemStack>, id: &str) -> u32 {
+    let max = max_stack(host, id);
+    match slot {
+        None => max,
+        Some(stack) if stack.item().id(host) == id => max.saturating_sub(stack.count()),
+        Some(_) => 0,
+    }
+}
+
 /// Whether `slot` can take `count` more of item `id` (`canStack`): empty, or the same item with
 /// room for the whole stack.
 fn slot_takes(host: &dyn Host, slot: Option<&ItemStack>, id: &str, count: u32) -> bool {
+    let max = max_stack(host, id);
     match slot {
-        None => true,
-        Some(stack) => stack.item().id(host) == id && stack.count() + count <= MAX_STACK,
+        None => count <= max,
+        Some(stack) => stack.item().id(host) == id && stack.count() + count <= max,
     }
 }
 
@@ -239,13 +263,14 @@ fn add_to_slot(
     item: ItemCount,
     model_id: Option<&str>,
 ) {
+    let max = max_stack(host, item.id);
     match slot {
         Some(stack) => {
             let count = stack.count() + item.count;
-            let _ = stack.set_count(count.min(MAX_STACK));
+            let _ = stack.set_count(count.min(max));
         }
         None => {
-            let Some(mut stack) = new_stack(host, item.id, item.count) else {
+            let Some(mut stack) = new_stack(host, item.id, item.count.min(max)) else {
                 return;
             };
             if let Some(model_id) = model_id
@@ -713,14 +738,10 @@ fn fabricator_tick(host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'
     let runtime = int(&saved, KEY_RUNTIME);
     let drop = found.and_then(|found| fab_drop(found, selection));
     let output_room = drop.is_some_and(|drop| {
-        (1..FAB_SLOTS).any(|slot| {
-            slot_takes(
-                &*host,
-                event.entity.items[slot].as_ref(),
-                drop.id,
-                drop.count,
-            )
-        })
+        (1..FAB_SLOTS)
+            .map(|slot| room_for(&*host, event.entity.items[slot].as_ref(), drop.id))
+            .sum::<u32>()
+            >= drop.count
     });
     let view = FabView {
         model: found,
@@ -738,15 +759,25 @@ fn fabricator_tick(host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'
             set_int(&mut saved, KEY_RUNTIME, runtime + 1);
         }
         FabAction::Produce { drop } => {
-            if let Some(slot) = (1..FAB_SLOTS).find(|slot| {
-                slot_takes(
+            // One row may need more than one slot: the row's count is not
+            // capped by the item's max stack size (snowball x32, max 16), so
+            // the drop spills across the outputs, each at its own limit.
+            let mut left = drop.count;
+            for slot in 1..FAB_SLOTS {
+                if left == 0 {
+                    break;
+                }
+                let take = room_for(&*host, event.entity.items[slot].as_ref(), drop.id).min(left);
+                if take == 0 {
+                    continue;
+                }
+                add_to_slot(
                     &*host,
-                    event.entity.items[*slot].as_ref(),
-                    drop.id,
-                    drop.count,
-                )
-            }) {
-                add_to_slot(&*host, &mut event.entity.items[slot], drop, None);
+                    &mut event.entity.items[slot],
+                    ItemCount::new(drop.id, take),
+                    None,
+                );
+                left -= take;
             }
             if let Some(input) = event.entity.items[0].as_mut() {
                 let left = input.count().saturating_sub(1);
@@ -1525,6 +1556,11 @@ mod tests {
     use super::*;
     use crate::runtime::Tier;
 
+    /// A screen slot position, the shape `Screen` takes.
+    fn slot(at: [f32; 2]) -> Option<[f32; 2]> {
+        Some(at)
+    }
+
     #[test]
     fn the_chamber_declares_four_slots_and_its_menu() {
         let container = chamber_container();
@@ -1584,10 +1620,10 @@ mod tests {
         assert_eq!(
             screen.slots,
             vec![
-                Some([26.0, 20.0]),
-                Some([62.0, 20.0]),
-                Some([116.0, 20.0]),
-                Some([152.0, 20.0]),
+                slot([26.0, 20.0]),
+                slot([62.0, 20.0]),
+                slot([116.0, 20.0]),
+                slot([152.0, 20.0]),
             ]
         );
         assert_eq!([screen.inventory_x, screen.inventory_y], [8.0, 84.0]);
@@ -1599,11 +1635,11 @@ mod tests {
         let screen = fabricator_screen();
         assert_eq!([screen.width, screen.height], [176.0, 186.0]);
         assert_eq!(screen.slots.len(), FAB_SLOTS);
-        assert_eq!(screen.slots[0], Some([62.0, 20.0]));
-        assert_eq!(screen.slots[1], Some([100.0, 20.0]));
-        assert_eq!(screen.slots[4], Some([154.0, 20.0]));
-        assert_eq!(screen.slots[5], Some([100.0, 38.0]));
-        assert_eq!(screen.slots[16], Some([154.0, 74.0]));
+        assert_eq!(screen.slots[0], slot([62.0, 20.0]));
+        assert_eq!(screen.slots[1], slot([100.0, 20.0]));
+        assert_eq!(screen.slots[4], slot([154.0, 20.0]));
+        assert_eq!(screen.slots[5], slot([100.0, 38.0]));
+        assert_eq!(screen.slots[16], slot([154.0, 74.0]));
         assert_eq!([screen.inventory_x, screen.inventory_y], [8.0, 104.0]);
     }
 
