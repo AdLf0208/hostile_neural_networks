@@ -1325,6 +1325,25 @@ pub const TROLL: Model = Model {
     fab_drops: &[("twilightforest:magic_beans", 4)],
 };
 
+/// `twilightforest:winter_wolf` (gap 3 subset, 0.2.67), the twentieth model from the
+/// jar's `twilightforest/` subfolder
+/// (`data/hostilenetworks/data_models/twilightforest/winter_wolf.json`). Its
+/// `neoforge:mod_loaded(twilightforest)` condition is recorded, not modelled (the
+/// model table is built in), and it declares no `variants`. Its base drop is the
+/// carried `hostilenetworks:twilight_prediction`; its one row
+/// (`twilightforest:arctic_fur` x16) is an item this world does not have (carried
+/// as data - the fabricator consumes the prediction and writes nothing, never a
+/// ghost item). The jar has no `name`, so the entity's description "Winter Wolf"
+/// is the name.
+pub const WINTER_WOLF: Model = Model {
+    id: "hostilenetworks:winter_wolf",
+    name: "Winter Wolf",
+    sim_cost: 1024,
+    input: "hostilenetworks:prediction_matrix",
+    base_drop: ItemCount::new("hostilenetworks:twilight_prediction", 1),
+    fab_drops: &[("twilightforest:arctic_fur", 16)],
+};
+
 /// Every model this slice knows.
 pub const MODELS: &[Model] = &[
     ZOMBIE,
@@ -1391,6 +1410,7 @@ pub const MODELS: &[Model] = &[
     NAGA,
     TOWERWOOD_BORER,
     TROLL,
+    WINTER_WOLF,
 ];
 
 /// The model an id names, when the slice carries it.
@@ -3367,6 +3387,27 @@ mod tests {
             Some(ItemCount::new("twilightforest:magic_beans", 4))
         );
         assert_eq!(fab_drop(troll, 1), None);
+    }
+
+    #[test]
+    fn the_winter_wolf_model_carries_upstreams_table() {
+        let wolf = model("hostilenetworks:winter_wolf").expect("winter_wolf is carried");
+        assert_eq!(wolf.name, "Winter Wolf");
+        assert_eq!(wolf.sim_cost, 1024);
+        assert_eq!(wolf.input, "hostilenetworks:prediction_matrix");
+        assert_eq!(
+            wolf.base_drop,
+            ItemCount::new("hostilenetworks:twilight_prediction", 1)
+        );
+        // The one row is a `twilightforest` item this world does not have:
+        // carried as data, the fabricator consumes the prediction writing
+        // nothing, never a ghost item.
+        assert_eq!(wolf.fab_drops.len(), 1);
+        assert_eq!(
+            fab_drop(wolf, 0),
+            Some(ItemCount::new("twilightforest:arctic_fur", 16))
+        );
+        assert_eq!(fab_drop(wolf, 1), None);
     }
 
     #[test]
