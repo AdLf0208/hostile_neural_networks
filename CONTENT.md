@@ -260,3 +260,10 @@ the family inventory and coverage table live in [`notes.md`](notes.md).
   (`twilightforest:magic_beans` x4) is carried as data only - the item does not
   exist in this world, and the in-game leg proves the fabricator consumes the
   prediction writing nothing.
+- 0.2.67 (the winter_wolf model row) added no content file either: one model
+  table row in `src/runtime.rs` (the jar's
+  `twilightforest/winter_wolf.json`; its `neoforge:mod_loaded(twilightforest)`
+  condition is recorded in `notes.md`, not modelled, and it declares no
+  variants). The one row (`twilightforest:arctic_fur` x16) is carried as data
+  only - the item does not exist in this world, and the in-game leg proves the
+  fabricator consumes the prediction writing nothing.

@@ -8641,6 +8641,13 @@ PNG deleted locally (manifest + verdict file are the text record).
 
 CI: backend=github (ROUTE_DECISION backend=github kind=full run=51671130371 runner_label=ubuntu-24.04); single backend: no other backend tried
 
+Publish and Cloudflare live validation (0.2.66, PR 3982):
+`ROUTE_DECISION backend=cloudflare kind=release_validation_result mod=hostilenetworks version=0.2.66 build=4b20aa65-50ef-451f-981c-bd4628b9a431 trigger=push_event outcome=success version_id=fb403928-831e-4b79-ab4c-b29aebb2d97d sha256=2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c size=90875`
+BUILD_UUID=4b20aa65-50ef-451f-981c-bd4628b9a431
+VERSION_ID=fb403928-831e-4b79-ab4c-b29aebb2d97d
+LIVE_VALIDATION=PASS mod=hostilenetworks version=0.2.66 sha256=2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c size_bytes=90875
+EXIT:0
+
 Package: built twice by the hosted workflow, byte-identical (`BUILD_CMP=identical`), and
 deployed by `gh-slice.sh mirror` to the port root: **90,875 B**, sha256
 `2f52f3d2f409a752b5704a47c4495918bb8e5ac2157238d899351b5b313a662c`, version-inside 0.2.66 at
@@ -8679,20 +8686,167 @@ Skills: superpowers/using-superpowers,writing-plans,test-driven-development,syst
 > model data, attunement (still blocked(no-player-handle-on-entity-interact) at this pin),
 > the remaining models, the Deep Learner, the Data Center, Queue and redstone modes.
 
+## Slice - winter_wolf model row (0.2.67, 2026-12-25)
+
+Gap 3 continues in the entity family, twentieth from the jar's `twilightforest/` subfolder:
+the sixty-fifth model, `hostilenetworks:winter_wolf`. Carried: `sim_cost` 1024, Prediction
+Matrix input, `hostilenetworks:twilight_prediction` x1 base drop, one non-optional fabricator
+row - `twilightforest:arctic_fur` x16. The row names a `twilightforest` item this world does
+not have: carried as data, the fabricator consumes each prediction and writes nothing, never a
+ghost item. `variants` is `[]`; the JSON's `neoforge:mod_loaded(twilightforest)` condition
+is recorded, not modelled (the model table is built in), and `name_color`/`display`/`trivia`
+are cosmetic fields the port does not carry. The jar has no `name`, so the entity's
+description "Winter Wolf" is the name.
+
+Jar re-derivation at the gate (the authority, never the notes shorthand):
+`data/hostilenetworks/data_models/twilightforest/winter_wolf.json` in
+`HostileNeuralNetworks-1.21.1-6.5.1.jar` (sha1 `5e5db7d37f1b0244183613cf7e594bd69a1b31b4` =
+the pack record): L2-7 `neoforge:mod_loaded(twilightforest)`, L8 entity
+`twilightforest:winter_wolf`, L9 `variants: []`, L10 `name_color`, L11 `display`, L12
+`sim_cost` 1024, L13-15 input `hostilenetworks:prediction_matrix`, L16-19 base drop
+`hostilenetworks:twilight_prediction` x1, L20 `trivia`, L21-26 one fabricator row -
+`twilightforest:arctic_fur` x16. The whole data-model census is 77 rows and the
+`twilightforest/` folder holds 25.
+
+Gate evidence: notes-tail goal quoted, jar JSON lines 1-27,
+`LICENCE_GATE_EXIT:0` (MIT rank 0), `DISPATCH_GATE_EXIT:0` ("OURS on main (status=ported):
+publish an Update, never an Add"), registry main entry head **0.2.65**, open
+`submit/hostilenetworks-0.2.66` PR **3982** (`state=OPEN`, `mergedAt=null`), **0.2.67** is
+the next unused version - never on `main`, in an open PR, or queued. No PR was opened or
+touched by this gate. The manifest already named `ee172b7` / `4b21053b` for game 26.4.1
+(re-cut in 0.2.65), so no repin was needed and the one patch bump 0.2.66 -> 0.2.67 was the
+only version change.
+
+What changed:
+- `src/runtime.rs`: the `WINTER_WOLF` const and its `MODELS` entry (appended last, so the saved
+  model indices of existing worlds do not move), plus the table test
+  `the_winter_wolf_model_carries_upstreams_table` (name "Winter Wolf", sim_cost 1024, matrix
+  input, twilight_prediction x1 base drop, exactly one row - arctic_fur x16 - and none at index 1).
+- `tools/e2e.sh`: phase 73 - both machines are charged to their caps first, a self-aware
+  winter_wolf model (1254 data) runs inference twice, each asserted at exactly -239 x 1024
+  FE, the base-drop slot merging into the troll runs' twilight_prediction (asserted
+  base_before + row + 1: x40 -> x41 -> x42). Each run's prediction is consumed by row 0 with
+  the whole 15-stack output list compared byte-identical before/after. The id is refused by
+  `ctl give`.
+- `README.md`: the runtime test count (85), the model list (65 tables: 56 entity + 9 block,
+  including winter_wolf), the remaining row count (12) and the pin line (unchanged: ee172b7 /
+  4b21053b / game 26.4.1 / launcher 0.2.123).
+- `CONTENT.md`: the 0.2.67 no-content entry.
+- `horizon-mod.toml`/`Cargo.toml`: 0.2.66 -> 0.2.67. No content file changed; no new SDK
+  symbol.
+
+TDD record (hosted):
+- RED run **51681177627** (head `ac432635c6a4e8ab02c130ea71c9f1357fa4f696`): fmt `EXIT:0`;
+  95 tests ran, the designed failure
+  `runtime::tests::the_winter_wolf_model_carries_upstreams_table ... FAILED`
+  (`winter_wolf is carried`, runtime.rs:3374:57), `test result: FAILED. 94 passed; 1
+  failed`, unit `EXIT:101`; e2e skipped by the `needs: ladder` gate.
+- GREEN run **51682293354** (ROUTE_DECISION backend=github kind=full run=51682293354
+  runner_label=ubuntu-24.04; head `b4b72c3f2d7dbfde3fef0ba119f3c9ae91bfc771`; mirrored under
+  `../_shared/evidence/github-actions-probes/hostilenetworks/run-51682293354/`): conclusion
+  **success**, jobs `ladder=success e2e=success`; fmt `EXIT:0`, clippy `EXIT:0` (0 warnings),
+  unit **95 passed** `EXIT:0`, `BUILD_CMP=identical` (91,048 B, both builds `c6265ef1…70c`),
+  check `EXIT:0`, fits `ee172b7  made for` `EXIT:0`, e2e `PASS` + `EXIT:0`, SELFTEST
+  `EXIT:1`, `SHOT_GATE=PASS` frames=1. Both `dispatch` attempts were admission-refused on
+  the GH queue backlog (running 13-15/20, queued 20-22 >= 20); the recorded runs are the
+  prepare push-triggered twins on the exact slice heads. Routing rationale: availability-aware
+  least-utilization selected GitHub (sengi circuit-open, groundbox quota-exhausted, circle
+  token invalid, cloudflare ineligible for slice kinds).
+
+In-game winter_wolf leg (mirrored `run-51682293354/e2e-human.log`):
+`== a winter_wolf model runs the same loop twice (gap 3 subset, 0.2.67) ==`; `typed the
+chamber model: Slot 0: Winter Wolf Data Model, 1254 data`; `winter_wolf model set:
+Simulation Chamber: 2000000 FE, runtime 0, predictions 1, mode inference, fail input, model
+hostilenetworks:winter_wolf, tier self_aware, data 1254, slots [hostilenetworks:data_model
+x1, hostilenetworks:twilight_prediction x40]`; the two run readouts are `1755264` and
+`1510528` FE - exactly 244,736 less each (239 x 1024) - with the base slot asserted `x41`
+then `x42`; `putwinter_wolf0/1: Put hostilenetworks:prediction x1 in slot 0`; after each fab
+the prediction slot reads `x0` and the whole output list is byte-identical (`[minecraft:
+ender_pearl x16, minecraft:ender_pearl x16, minecraft:ender_pearl x16, minecraft:bone x32,
+minecraft:packed_ice x24, minecraft:lapis_lazuli x32, minecraft:quartz x24,
+minecraft:redstone x32, minecraft:repeater x8, minecraft:comparator x8,
+minecraft:snowball x16, minecraft:leather x48, minecraft:snowball x16,
+minecraft:snowball x16, minecraft:cod x48]`), the fabricator spending 15,360 FE per
+operation (1,000,000 -> 984,640 -> 969,280) even though it wrote nothing;
+`twilightforest:arctic_fur: refused (not an item in this world)`.
+SELFTEST leg (`e2e-selftest-1.log`): `FAIL: expected 1 x
+hostilenetworks:overworld_prediction at 12,101,2; got 0 ([{"count":1,"item":
+"hostilenetworks:data_model"},{"count":1,"item":"hostilenetworks:prediction_matrix"}])` +
+`EXIT:1`, naming the observed slots.
+
+Visual: screenshots read-open 1 frame(s), sha256 c76a16df0daacbe8561ae5a7dc859ef72cf3f250cfac8cd9e0fcd3adab7e2a43, verdict recorded, PNGs deleted
+
+The `hostilenetworks-chamber.png` frame (102,513 B, `e2e-shots-51682293354`, downloaded to
+`../_shared/evidence/hostilenetworks/shots-51682293354/`): the Simulation Chamber's own
+screen rendered - title "Simulation Chamber", four slot boxes (data model in slot 0, empty
+input, overworld_prediction in slot 2, prediction in slot 3), the FE line
+`1969408 / 2000000 FE`, `240/240 ticks (inference)`, `Predictions this run: 1`, the red
+`fail input` line over the `Inventory` label, the inventory grid and hotbar, and the chat
+readout behind it (`Simulation Chamber: 1969... inference, fail input, mo... self_aware,
+data 1254, ... hostilenetworks:overwo... hostilenetworks:predicti...`). Verdict PASS against
+the same leg's parsed assertions (`menu slots: 4`; readout `1969408 FE, runtime 0,
+predictions 1, mode inference, fail input, model hostilenetworks:zombie, tier self_aware,
+data 1254`). Read-open by the agent, verdict in
+`shots-verdict-winter_wolf-51682293354.txt` (+ `shots-51682293354/shots-manifest.txt`),
+PNG deleted locally (manifest + verdict file are the text record).
+
+CI: backend=github (ROUTE_DECISION backend=github kind=full run=51682293354 runner_label=ubuntu-24.04); single backend: no other backend tried
+
+Publish and Cloudflare live validation (0.2.67, PR TBD):
+TBD_CF_BLOCK
+
+Package: built twice by the hosted workflow, byte-identical (`BUILD_CMP=identical`), and
+deployed by `gh-slice.sh mirror` to the port root: **91,048 B**, sha256
+`c6265ef1412af126abcbff8ec47f1ba10d59ea824679adc7519438eb8ec2f70c`, version-inside 0.2.67
+at `ee172b7` for 26.4.1, `cargo horizon-mod check` exit 0 (hosted), `fits --build ee172b7`
+answers `ee172b7  made for` (hosted). Receipt: `RECEIPT.md`. No local build ran (hosted-only
+ladder ruling 2026-12-17).
+
+Coverage delta: gap-3 family row "other models" - winter_wolf tested (unit table test + e2e
+phase 73 above) beside the sixty-four models landed before it; the remaining 12 of the jar's
+77 data-model rows are not ported (5 of the twilightforest subfolder's 25 - alpha_yeti, giant,
+goblin, minoshroom, ur_ghast - the conditioned `bat`, and the
+allthemodium/ars_nouveau/artifacts/thermal rows). Gap 1 stays
+`blocked(no-deep-learner-item-container)`, gap 2 stays
+`blocked(no-player-handle-on-entity-interact)` at this pin.
+
+## Upstream defects fixed (0.2.67)
+
+None. The one winter_wolf row names a twilightforest item this world does not have; the
+fabricator consuming the prediction and writing nothing is the port's carried-data rule
+(since 0.2.19), not an upstream defect.
+
+Skills: superpowers/using-superpowers,writing-plans,test-driven-development,systematic-debugging,verification-before-completion; BeautifulRust/rust-best-practices
+
+### Changelog 0.2.67 (2026-12-25)
+
+> **0.2.67 - the winter_wolf model.** Gains a sixty-fifth data model,
+> hostilenetworks:winter_wolf (the twentieth from the jar's twilightforest subfolder:
+> sim cost 1024 FE/t, Prediction Matrix input, twilight_prediction x1 base drop; one row -
+> arctic_fur x16 - a twilightforest item carried as data since it is not in this world; the
+> twilightforest-loaded condition recorded, not modelled). 95 unit tests; in game a
+> self-aware winter_wolf model ran inference twice (both machines charged to their caps
+> first, FE fell by exactly 239 x 1024 = 244,736 each run) merging its twilight_prediction
+> into the base-drop slot that already held the troll runs' x40 (asserted base_before + row +
+> 1), each run's prediction consumed by row 0 with every output slot unchanged (the id is
+> refused by the game - never a ghost item), with the inverted SELFTEST leg failing as
+> required. Still not ported: kill-driven model data, attunement (still
+> blocked(no-player-handle-on-entity-interact) at this pin), the remaining models, the Deep
+> Learner, the Data Center, Queue and redstone modes.
+
 ## Next slice
 
 Gap 3 continues in the entity family: the next clean row from the twilightforest subfolder
-(6 of its 25 remain; re-derived from the jar at this gate - alpha_yeti, giant, goblin,
-minoshroom, ur_ghast, winter_wolf). Take **winter_wolf** (jar
-`data_models/twilightforest/winter_wolf.json`: `variants: []`, `sim_cost` 1024, Prediction
-Matrix input, `hostilenetworks:twilight_prediction` x1 base drop, one row -
-`twilightforest:arctic_fur` x16 - re-derive at the gate; not an item in this world, so the
-row is consumed writing nothing). Tier fit: `machines` - one built-in table row in
-`runtime.rs` (`MODELS`), no new content. In-game assertion: a self-aware winter_wolf model
-(`modelset ... 1254 hostilenetworks:winter_wolf`, readout exact including
-`model hostilenetworks:winter_wolf, tier self_aware, data 1254`) runs inference twice (FE
--239x1024 = -244,736 exactly each, both machines charged to their caps first; the base-drop
-slot merges the troll runs' twilight_prediction, asserted base_before + row + 1:
-x40 -> x41 -> x42), each prediction consumed by row 0 with every output slot unchanged (the
-id refused by `ctl give`, never a ghost item); SELFTEST inversion still exits 1 naming the
-observed slots.
+(5 of its 25 remain; re-derived from the jar at this gate - alpha_yeti, giant, goblin,
+minoshroom, ur_ghast). Take **alpha_yeti** (jar
+`data_models/twilightforest/alpha_yeti.json`: re-derive `variants`, `sim_cost`, input,
+base drop and fabricator rows at the gate; a row naming an item this world does not have is
+carried as data and consumed writing nothing, never a ghost item). Tier fit: `machines` -
+one built-in table row in `runtime.rs` (`MODELS`), no new content. In-game assertion: a
+self-aware alpha_yeti model (`modelset ... 1254 hostilenetworks:alpha_yeti`, readout exact
+including `model hostilenetworks:alpha_yeti, tier self_aware, data 1254`) runs inference
+twice (both machines charged to their caps first, FE -239x<sim_cost> exactly each; the
+base-drop slot merges the winter_wolf runs' twilight_prediction, asserted base_before + row
++ 1: x42 -> x43 -> x44), each prediction consumed by its row with every output slot compared
+byte-identical before/after (or asserting the exact added output stacks where the row's item
+exists in this world); SELFTEST inversion still exits 1 naming the observed slots.
